@@ -1,12 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <title>Document</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soglia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Montserrat:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+
+<header>
+  <a class="logo" href="#inicio">Soglia</a>
+  <nav>
+    <a href="#manifiesto">Manifiesto</a>
+    <a href="#archivos">Archivos</a>
+    <a href="#log">Log</a>
+  </nav>
+</header>
+
+<main class="view" id="v-inicio">
+  <div class="hero" id="hero">
+    <svg class="tex" id="tex" aria-hidden="true">
+      <defs>
+        <filter id="stipple" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.085" numOctaves="2" seed="7"/>
+          <feColorMatrix values="0 0 0 0 0.02 0 0 0 0 0.02 0 0 0 0 0.04 22 0 0 0 -10.2"/>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" filter="url(#stipple)"/>
+    </svg>
+    <div class="stage">
+      <div class="coil-wrap" id="wrap">
+        <canvas id="coil" role="img" aria-label="Espiral cromada interactiva"></canvas>
+        <h1 class="word" id="word">Soglia</h1>
+      </div>
+      <p class="tag">El espacio entre la carne y la mecánica</p>
+      <a class="cta" id="cta" href="#manifiesto"><span id="ctaText">Cruzar el umbral</span></a>
+    </div>
+    <div class="hint">Mové el cursor. Arrastrá la espiral.</div>
+  </div>
+</main>
+
+<main class="view" id="v-manifiesto">
+  <section class="pan" id="p1">
+    <canvas id="matrix"></canvas>
+    <div class="dots"></div>
+    <div class="p1c reveal">
+      <h2 class="big">¿Qué es Soglia?</h2>
+      <div class="cols">
+        <div>
+          <p>Soglia, del italiano: umbral. Significa <b>portal</b>, el primer paso de cualquier cosa, el valor mínimo dentro de una magnitud que genera un efecto.</p>
+          <p>Tomamos el <b>umbral como el espacio entre dos puntos.</b> No nos interesa solo el punto medio, sino todos los espacios que conviven dentro del hecho: la transición, la experiencia personal, la fricción. Este proyecto nace de buscar lo que inquieta a cada uno y traerlo a la grupalidad; miradas que se acompañan, pero también conflictos,</p>
+        </div>
+        <div>
+          <p>desencuentros y posturas opuestas. Elegimos el formato de revista —y no el de archivo o colección— porque no buscamos simplemente conservar ni acumular obras, sino construir un recorrido que establezca relaciones entre imágenes, textos e interactividad. La revista selecciona, articula y pone en circulación. Buscamos un trabajo que provoque, no solo desde sus temas, sino que provoque un pensamiento propio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pan" id="p2">
+    <div class="art" id="art"></div>
+    <div class="sub reveal">El espacio entre la carne y la mecánica</div>
+    <div class="p2t reveal">
+      <p>El <b>biopunk</b> habita la frontera inestable entre lo orgánico y lo artificial. Atraviesa el post-humanismo, el arte biológico y bio-mecánico, y el body horror. Detrás de esa estética —estirada hasta lo bizarro— laten los deseos alquímicos de la humanidad: la obsesión por transformar el cuerpo, superar el dolor físico, hackear la enfermedad.</p>
+      <p>Lo biológico volviéndose mecánico; lo mecánico volviéndose biológico. En este primer número exploramos la mutación, la identidad y la pregunta por el límite: ¿estamos atados a las fronteras de la carne, o puede todo reforzarse con hierro y aceite?</p>
+    </div>
+  </section>
+
+  <section class="pan" id="p3">
+    <div class="l3 reveal">
+      <h2>Cruce con Contracultura Maker</h2>
+      <h4>De consumidores<br>a creadores</h4>
+      <p>Existe una perspectiva que nos prefiere cansados, sumisos en conformidad y viviendo un submundo algorítmico donde nuestras alegrías, nuestra economía y hasta nuestras relaciones se encuentran digitadas.</p>
+      <p>Frente a eso, la <b>Contracultura Maker</b> propone un desvío: pasar de ser consumidores irreflexivos que aceptan mansamente el dispositivo que les ponen enfrente, a <b>asumirse como creadores.</b></p>
+      <div class="face" id="face"></div>
+    </div>
+    <div class="r3">
+      <div class="cd reveal"><p>El Cyborg: Acuñado en 1960 por Manfred Clynes y Nathan Kline (cybernetic organism), integra componentes orgánicos y tecnológicos en un único sistema. Así como el autómata imita la vida y el robot hace el trabajo forzado, el <b>cyborg</b> borra la <b>frontera entre cuerpo y máquina.</b> No hace falta imaginar un ser de ciencia ficción: una persona con una prótesis o un marcapasos ya es un cyborg.</p></div>
+      <div class="cd reveal"><p><b>Détournement:</b> Tomar palabras, ideas, máquinas y objetos para darles un uso distinto al establecido. Subvertir el uso estándar de un dispositivo para abrir una puerta de extrañeza y habilitar conversaciones improbables.</p></div>
+      <div class="cd reveal"><p><b>Transitar la incertidumbre:</b> Entre la ignorancia de partida y la comprensión existe un espacio liminal —un umbral— donde las explicaciones anteriores no alcanzan y las nuevas todavía no se estabilizaron.</p></div>
+    </div>
+  </section>
+  <footer>SOGLIA — REVISTA DIGITAL INTERACTIVA</footer>
+</main>
+
+<main class="view" id="v-archivos">
+  <div class="sec">
+    <span class="label">Número 01</span>
+    <h1>Archivos</h1>
+    <div class="grid">
+      <a class="card feat" href="#archivo-1"><small>ARCHIVO 1 · ABRIR EL LIBRO</small><h3>BIOPUNK</h3></a>
+      <div class="card soon"><small>ARCHIVO 2</small><h3>Próximamente</h3></div>
+      <div class="card soon"><small>ARCHIVO 3</small><h3>Próximamente</h3></div>
+    </div>
+  </div>
+  <footer>SOGLIA — REVISTA DIGITAL INTERACTIVA</footer>
+</main>
+
+<main class="view" id="v-log">
+  <div class="sec">
+    <span class="label">Bitácora colectiva</span>
+    <h1>Log</h1>
+    <p class="intro">Un espacio para que cada participante deje por escrito cómo vive su propio trabajo: dudas, decisiones, fricciones, hallazgos.</p>
+    <div class="log-layout">
+      <form class="log-form" id="logForm">
+        <label>Nombre
+          <input id="logName" type="text" maxlength="60" required autocomplete="name">
+        </label>
+        <label>Obra o archivo
+          <input id="logWork" type="text" maxlength="90" placeholder="Título de tu trabajo" required>
+        </label>
+        <label>Tu reflexión
+          <textarea id="logText" maxlength="1500" required></textarea>
+        </label>
+        <button class="btn" type="submit">Publicar en el log</button>
+      </form>
+      <div>
+        <p class="log-meta" id="logCount"></p>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </div>
+  </div>
+  <footer>SOGLIA — REVISTA DIGITAL INTERACTIVA</footer>
+</main>
+
+<main class="view" id="v-archivo-1">
+  <div class="arc">
+    <a class="back" href="#archivos">Volver a Archivos</a>
+    <h1>Archivo 1: Biopunk</h1>
+    <div class="arc-grid">
+      <div>
+        <div class="scene">
+          <div class="book" id="book">
+            <div class="leaf">
+              <div class="pg cover">
+                <small>Soglia · Archivo 1</small>
+                <h2>BIO<br>PUNK</h2>
+                <small>El espacio entre la carne y la mecánica</small>
+              </div>
+              <div class="pg b">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Prólogo</h3><p>Aquí va el texto introductorio del libro. Reemplazá este contenido por el tuyo.</p><div class="num">ii</div></div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="pg">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo I</h3><p>Texto del capítulo.</p><div class="num">1</div></div>
+              </div>
+              <div class="pg b">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo II</h3><p>Texto del capítulo.</p><div class="num">2</div></div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="pg">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo III</h3><p>Texto del capítulo.</p><div class="num">3</div></div>
+              </div>
+              <div class="pg b">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo IV</h3><p>Texto del capítulo.</p><div class="num">4</div></div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="pg">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo V</h3><p>Texto del capítulo.</p><div class="num">5</div></div>
+              </div>
+              <div class="pg b">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Capítulo VI</h3><p>Texto del capítulo.</p><div class="num">6</div></div>
+              </div>
+            </div>
+            <div class="leaf">
+              <div class="pg">
+                <canvas class="pgv"></canvas>
+                <div class="pgc"><h3>Colofón</h3><p>Créditos, agradecimientos y datos de la edición.</p><div class="num">7</div></div>
+              </div>
+              <div class="pg b cover bk"><small>Soglia · 2026</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctl">
+          <button class="btn" id="prev" type="button">Anterior</button>
+          <span id="pageLabel">Tapa</span>
+          <button class="btn" id="next" type="button">Siguiente</button>
+        </div>
+      </div>
+
+      <aside class="cam" id="cam">
+        <div class="cam-head"><span>Espejo</span><span id="camState">Sin señal</span></div>
+        <div class="cam-frame">
+          <canvas id="camView" width="320" height="240"></canvas>
+          <div class="cam-tint"></div>
+          <div class="cam-scan"></div>
+          <i></i><i></i><i></i><i></i>
+          <div class="cam-off" id="camMsg">Activá la cámara y ponete frente a ella</div>
+        </div>
+        <dl class="cam-hud"><div><dt>Gesto</dt><dd id="hudGesture">—</dd></div><div><dt>Pixel</dt><dd id="hudPixel">1.0</dd></div><div><dt>Imagen</dt><dd id="hudImage">—</dd></div></dl>
+        <button class="btn" id="camBtn" type="button">Activar cámara</button>
+        <ul class="cam-guide"><li>Índice arriba: alterna A y B en los videos de Salo y en los GIFs de Abi.</li><li>Índice y medio arriba: pasa a la página siguiente.</li><li>Mano abierta: pixela las imágenes.</li></ul>
+        <p class="cam-note">Tu imagen se procesa en tu navegador. No se graba ni se envía a ningún servidor.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="curtain" id="curtain"><i></i><i></i><i></i><i></i><i></i></div>
+
+<video id="camVideo" playsinline muted hidden></video>
+
+<script src="main.js"></script>
+<script src="gestures.js"></script>
+<script src="book.js"></script>
 </body>
 </html>
