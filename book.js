@@ -8,15 +8,18 @@
   var lastPos = 0;
   var lastChange = 0;
   var labels = ['Tapa', 'BIOPUNK', 'INTERACCIÓN', 'ADIOS/ETERNO',
-    'GLITCH-ART','CUERPO/ARTIFICIAL', 'Matriz de Código',
+    'GLITCH-ART', 'CUERPO/ARTIFICIAL', 'Matriz de Código',
     'DEUX EX GPT', 'Contratapa'];
 
   var SPREADS = [
     null,
-    { type: 'salo', pair: 0 },
-    { type: 'abi' },
-    { type: 'salo', pair: 1 },
-    { type: 'salo', pair: 2 },
+    { bg: 'noise' },
+    { bg: 'dark' },
+    { bg: 'salo', pair: 0 },
+    { bg: 'dark', gifs: { left: [[0, 1], [4, 5]], right: [[2, 3], [6, 7]] } },
+    { bg: 'salo', pair: 1 },
+    { bg: 'manu' },
+    { bg: 'salo', pair: 2 },
     null
   ];
 
@@ -30,7 +33,12 @@
 
   var prevBtn = document.getElementById('prev');
   var nextBtn = document.getElementById('next');
+  var textBtn = document.getElementById('textBtn');
+  var versionBtn = document.getElementById('versionBtn');
   var pageLabel = document.getElementById('pageLabel');
+  var imageIndex = 0;
+  var manualHide = false;
+  var gifBoxes = [];
 
   function isOpen() {
     return view.classList.contains('show');
@@ -38,14 +46,18 @@
 
   function render() {
     leaves.forEach(function (leaf, i) {
-      leaf.classList.toggle('fl', i < pos);
-      leaf.style.zIndex = i < pos ? i : total - i;
+      var flipped = i < pos;
+      var z = (flipped ? i : total - i) * 0.6;
+      leaf.classList.toggle('fl', flipped);
+      leaf.style.transform = 'translateZ(' + z + 'px) rotateY(' + (flipped ? -180 : 0) + 'deg)';
     });
     var shift = pos === 0 ? -0.5 : pos === total ? 0.5 : 0;
     book.style.transform = 'translateX(calc(var(--w) * ' + shift + '))';
     pageLabel.textContent = labels[pos];
     prevBtn.disabled = pos === 0;
-    nextBtn.disabled = pos === total;
+    nextBtn.disabled = false;
+    nextBtn.textContent = pos === total ? 'Reiniciar' : 'Siguiente';
+    updateVersion();
   }
 
   function goTo(target) {
@@ -61,6 +73,35 @@
     goTo(pos + step);
   }
 
+  function advance() {
+    goTo(pos >= total ? 0 : pos + 1);
+  }
+
+  function toggleImage() {
+    imageIndex = 1 - imageIndex;
+    gifBoxes.forEach(function (box) {
+      box.dataset.set = imageIndex;
+    });
+    updateVersion();
+    return 'AB'.charAt(imageIndex);
+  }
+
+  function hasVersions() {
+    var s = SPREADS[pos];
+    return !!s && (s.bg === 'salo' || s.bg === 'manu' || !!s.gifs);
+  }
+
+  function updateVersion() {
+    versionBtn.disabled = !hasVersions();
+    versionBtn.textContent = 'Versión ' + 'AB'.charAt(imageIndex);
+  }
+
+  function toggleText() {
+    manualHide = !manualHide;
+    textBtn.setAttribute('aria-pressed', manualHide ? 'true' : 'false');
+    textBtn.textContent = manualHide ? 'Mostrar texto' : 'Ocultar texto';
+  }
+
   leaves.forEach(function (leaf, i) {
     leaf.addEventListener('click', function () {
       flip(i < pos ? -1 : 1);
@@ -69,15 +110,33 @@
   prevBtn.addEventListener('click', function () {
     flip(-1);
   });
-  nextBtn.addEventListener('click', function () {
-    flip(1);
-  });
+  nextBtn.addEventListener('click', advance);
+  textBtn.addEventListener('click', toggleText);
+  versionBtn.addEventListener('click', toggleImage);
+
   addEventListener('keydown', function (e) {
     if (!isOpen()) return;
-    if (e.key === 'ArrowRight') flip(1);
-    if (e.key === 'ArrowLeft') flip(-1);
+    if (e.key === 'ArrowRight') advance();
+    else if (e.key === 'ArrowLeft') flip(-1);
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') toggleImage();
+    else if (e.key === 't' || e.key === 'T') toggleText();
+    else return;
+    e.preventDefault();
   });
-  render();
+
+  var scene = document.querySelector('.scene');
+  var stageBox = document.querySelector('.stage-box');
+
+  function fitBook() {
+    var w = stageBox.clientWidth;
+    var h = stageBox.clientHeight;
+    if (!w || !h) return;
+    var side = Math.floor(Math.min(h - 6, w / 2 - 6));
+    scene.style.setProperty('--w', Math.max(120, side) + 'px');
+  }
+
+  if (window.ResizeObserver) new ResizeObserver(fitBook).observe(stageBox);
+  addEventListener('resize', fitBook);
 
   var DIR = 'img/';
   var VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'ogv'];
@@ -92,7 +151,6 @@
     [300, 150],
     [40, 260]
   ];
-  var ABI_COUNT = 8;
 
   var cache = document.createElement('div');
   cache.className = 'media-cache';
@@ -144,6 +202,7 @@
 
   function makeGif(name) {
     var el = new Image();
+    el.alt = '';
     var i = 0;
     function next() {
       if (i >= GIF_EXTENSIONS.length) return;
@@ -152,35 +211,96 @@
     }
     el.addEventListener('error', next);
     next();
-    cache.appendChild(el);
     return el;
   }
 
-  function usable(m) {
-    if (m.kind === 'video') return m.el.readyState >= 2 && m.el.videoWidth > 0;
-    return m.el.complete && m.el.naturalWidth > 0;
-  }
-
   function frameOf(m) {
-    return usable(m) ? m.el : m.fallback;
+    var ready = m.el.readyState >= 2 && m.el.videoWidth > 0;
+    return ready ? m.el : m.fallback;
   }
 
-  var salo = SALO_NAMES.map(function (names, p) {
+  var salo = SALO_NAMES.map(function (names, pair) {
     return names.map(function (name, q) {
       return {
-        kind: 'video',
         el: makeVideo(name),
-        fallback: placeholder(1280, 720, SALO_HUES[p][q], 'Falta ' + DIR + name)
+        fallback: placeholder(800, 800, SALO_HUES[pair][q], 'Falta ' + DIR + name)
       };
     });
   });
 
-  var abi = [];
-  for (var a = 0; a < ABI_COUNT; a++) {
-    abi.push({
-      kind: 'image',
-      el: makeGif('Abi' + (a + 1)),
-      fallback: placeholder(600, 600, 100 + a * 30, 'Falta ' + DIR + 'Abi' + (a + 1))
+  var MANU_NAMES = [
+    ['Manu1A', 'Manu1B'],
+    ['Manu2A', 'Manu2B']
+  ];
+  var IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+
+  function makeImage(name) {
+    var el = new Image();
+    var i = 0;
+    function next() {
+      if (i >= IMAGE_EXTENSIONS.length) return;
+      el.src = DIR + name + '.' + IMAGE_EXTENSIONS[i];
+      i += 1;
+    }
+    el.addEventListener('error', next);
+    next();
+    return el;
+  }
+
+  var manu = MANU_NAMES.map(function (names) {
+    return names.map(function (name) {
+      return { el: makeImage(name) };
+    });
+  });
+
+  var pages = [].slice.call(document.querySelectorAll('.pg')).filter(function (el) {
+    return el.querySelector('.pgv');
+  });
+
+  SPREADS.forEach(function (spread, o) {
+    if (!spread || !spread.gifs) return;
+    ['left', 'right'].forEach(function (side) {
+      var sets = spread.gifs[side];
+      if (!sets) return;
+      var page = pages[2 * (o - 1) + (side === 'right' ? 1 : 0)];
+      var box = document.createElement('div');
+      box.className = 'gifs';
+      box.dataset.set = imageIndex;
+      sets.forEach(function (ids, k) {
+        ids.forEach(function (id, j) {
+          var img = makeGif('Abi' + (id + 1));
+          img.className = 's' + k + ' p' + j;
+          box.appendChild(img);
+        });
+      });
+      page.insertBefore(box, page.querySelector('.pgc'));
+      gifBoxes.push(box);
+    });
+  });
+
+  var pixFlood = document.getElementById('pixFlood');
+  var pixTile = document.getElementById('pixTile');
+  var pixMorph = document.getElementById('pixMorph');
+  var lastBlock = -1;
+
+  function setBlock(block) {
+    if (block === lastBlock) return;
+    lastBlock = block;
+    if (block <= 2) {
+      gifBoxes.forEach(function (box) {
+        box.style.filter = 'none';
+      });
+      return;
+    }
+    var size = block % 2 ? block + 1 : block;
+    var half = size / 2;
+    pixFlood.setAttribute('x', half - 1);
+    pixFlood.setAttribute('y', half - 1);
+    pixTile.setAttribute('width', size);
+    pixTile.setAttribute('height', size);
+    pixMorph.setAttribute('radius', half);
+    gifBoxes.forEach(function (box) {
+      box.style.filter = 'url(#pix)';
     });
   }
 
@@ -188,15 +308,15 @@
     var wanted = {};
     if (isOpen()) {
       var recent = now - lastChange < 1200;
-      [pos].concat(recent ? [lastPos] : []).forEach(function (p) {
-        var s = SPREADS[p];
-        if (s && s.type === 'salo') wanted[s.pair + '-' + imageIndex] = true;
+      [pos].concat(recent ? [lastPos] : []).forEach(function (q) {
+        var s = SPREADS[q];
+        if (s && s.bg === 'salo') wanted[s.pair + '-' + imageIndex] = true;
       });
     }
-    salo.forEach(function (pair, p) {
-      pair.forEach(function (m, q) {
+    salo.forEach(function (pair, a) {
+      pair.forEach(function (m, b) {
         var el = m.el;
-        if (wanted[p + '-' + q]) {
+        if (wanted[a + '-' + b]) {
           if (el.preload !== 'auto') el.preload = 'auto';
           if (el.paused) el.play().catch(function () {});
         } else if (!el.paused) {
@@ -208,11 +328,10 @@
 
   var tracker = G.createTracker();
   var smooth = new G.Smoothed(1, 0.15);
-  var imageIndex = 0;
+  var poseName = '—';
   var previousGesture = '—';
   var lastSwap = 0;
   var COOLDOWN = 1000;
-  var gestureName = '—';
 
   var video = document.getElementById('camVideo');
   var camPanel = document.getElementById('cam');
@@ -220,12 +339,23 @@
   var camMsg = document.getElementById('camMsg');
   var camState = document.getElementById('camState');
   var camView = document.getElementById('camView');
+  var camFlash = document.getElementById('camFlash');
   var hudGesture = document.getElementById('hudGesture');
   var hudPixel = document.getElementById('hudPixel');
   var hudImage = document.getElementById('hudImage');
   var vctx = camView.getContext('2d');
   var stream = null;
   var camOn = false;
+  var flashTimer = 0;
+
+  function flash(text) {
+    camFlash.textContent = text;
+    camFlash.classList.add('on');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(function () {
+      camFlash.classList.remove('on');
+    }, 700);
+  }
 
   function setStatus(message, state) {
     camMsg.textContent = message;
@@ -281,6 +411,7 @@
     stream = null;
     camOn = false;
     tracker.reset();
+    poseName = '—';
     camPanel.classList.remove('live');
     setStatus('Activa la cámara y ponte frente a ella', 'Sin señal');
     camBtn.textContent = 'Activar cámara';
@@ -324,78 +455,138 @@
     });
   }
 
-  function updateState(lm, now) {
-    gestureName = '—';
-    if (lm) {
-      var g = G.recognize(lm);
-      gestureName = g.name;
-      smooth.target = g.pixel;
-    } else {
-      smooth.target = 1;
-    }
+  function applyGesture(lm, now) {
+    var g = lm ? G.recognize(lm) : { name: '—', pixel: 1 };
+    poseName = g.name;
+    smooth.target = g.pixel;
     if (now - lastSwap >= COOLDOWN) {
-      if (gestureName === 'SWAP_VERTICAL' && previousGesture !== 'SWAP_VERTICAL') {
-        imageIndex = (imageIndex + 1) % 2;
+      if (g.name === 'SWAP_VERTICAL' && previousGesture !== 'SWAP_VERTICAL') {
+        flash('Versión ' + toggleImage());
         lastSwap = now;
       }
-      if (gestureName === 'SWAP_HORIZONTAL' && previousGesture !== 'SWAP_HORIZONTAL') {
-        goTo(pos >= total ? 0 : pos + 1);
+      if (g.name === 'SWAP_HORIZONTAL' && previousGesture !== 'SWAP_HORIZONTAL') {
+        advance();
+        flash('Siguiente');
         lastSwap = now;
       }
     }
-    previousGesture = gestureName;
+    previousGesture = g.name;
   }
 
   var canvases = [].slice.call(document.querySelectorAll('.pgv'));
   var fields = canvases.map(function (canvas, i) {
-    return { canvas: canvas, ctx: canvas.getContext('2d'), side: i % 2 === 0 ? 'left' : 'right' };
+    return {
+      canvas: canvas,
+      ctx: canvas.getContext('2d'),
+      side: i % 2 === 0 ? 'left' : 'right',
+      sig: '',
+      drops: null,
+      last: 0
+    };
   });
   var scratch = document.createElement('canvas');
   var sctx = scratch.getContext('2d');
+  var GLYPHS = '0123456789+=-:#%@$&<>/';
 
-  function drawSalo(ctx, w, h, side, pair) {
-    var img = frameOf(salo[pair][imageIndex]);
-    var iw = img.videoWidth || img.naturalWidth || img.width;
-    var ih = img.videoHeight || img.naturalHeight || img.height;
-    var spreadAspect = (2 * w) / h;
-    var srcW;
-    var srcH;
-    var sx0;
-    var sy;
-    if (iw / ih > spreadAspect) {
-      srcH = ih;
-      srcW = ih * spreadAspect;
-      sx0 = (iw - srcW) / 2;
-      sy = 0;
-    } else {
-      srcW = iw;
-      srcH = iw / spreadAspect;
-      sx0 = 0;
-      sy = (ih - srcH) / 2;
+  function drawDark(f, w, h) {
+    var x = f.side === 'left' ? w : 0;
+    var g = f.ctx.createRadialGradient(x, h * 0.3, 0, x, h * 0.3, w * 1.3);
+    g.addColorStop(0, '#2d2358');
+    g.addColorStop(1, '#0a0c14');
+    f.ctx.fillStyle = g;
+    f.ctx.fillRect(0, 0, w, h);
+  }
+
+  function drawNoise(f, w, h) {
+    var img = f.ctx.createImageData(w, h);
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var v = Math.random() * 80;
+      d[i] = v * 0.7;
+      d[i + 1] = v * 0.45;
+      d[i + 2] = v;
+      d[i + 3] = 255;
     }
-    var half = srcW / 2;
-    ctx.drawImage(img, sx0 + (side === 'right' ? half : 0), sy, half, srcH, 0, 0, w, h);
+    f.ctx.putImageData(img, 0, 0);
   }
 
-  function drawSquare(ctx, img, x, y, size) {
-    var iw = img.videoWidth || img.naturalWidth || img.width;
-    var ih = img.videoHeight || img.naturalHeight || img.height;
-    var m = Math.min(iw, ih);
-    ctx.drawImage(img, (iw - m) / 2, (ih - m) / 2, m, m, x, y, size, size);
+  function drawMatrix(f, w, h, now) {
+    if (now - f.last < 33) return;
+    f.last = now;
+    var size = Math.max(10, Math.round(w / 34));
+    var cols = Math.ceil(w / size);
+    var c = f.ctx;
+    if (!f.drops || f.drops.length !== cols) {
+      f.drops = [];
+      for (var i = 0; i < cols; i++) f.drops.push(-Math.random() * 40);
+      c.fillStyle = '#040806';
+      c.fillRect(0, 0, w, h);
+    }
+    c.fillStyle = 'rgba(4,8,6,0.13)';
+    c.fillRect(0, 0, w, h);
+    c.font = size + 'px "JetBrains Mono", monospace';
+    c.textBaseline = 'top';
+    for (var k = 0; k < cols; k++) {
+      var y = f.drops[k] * size;
+      c.fillStyle = '#16d65a';
+      c.fillText(GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), k * size, y - size);
+      c.fillStyle = '#d6ffe4';
+      c.fillText(GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), k * size, y);
+      if (y > h && Math.random() > 0.97) f.drops[k] = 0;
+      f.drops[k] += 0.55;
+    }
   }
 
-  function drawAbi(ctx, w, h, side) {
-    ctx.fillStyle = '#0b0e16';
+  var ambient = document.createElement('canvas');
+  ambient.width = 24;
+  ambient.height = 24;
+  var actx = ambient.getContext('2d');
+
+  function drawMedia(ctx, media, w, h, side) {
+    var iw = media.img.videoWidth || media.img.naturalWidth || media.img.width;
+    var ih = media.img.videoHeight || media.img.naturalHeight || media.img.height;
+    if (media.kind === 'page') {
+      ctx.fillStyle = '#0b0e16';
+      ctx.fillRect(0, 0, w, h);
+      var fit = Math.min(w / iw, h / ih);
+      ctx.drawImage(media.img, (w - iw * fit) / 2, (h - ih * fit) / 2, iw * fit, ih * fit);
+      return;
+    }
+    var aspect = (2 * w) / h;
+    var sw = iw;
+    var sh = ih;
+    if (iw / ih > aspect) sw = ih * aspect;
+    else sh = iw / aspect;
+    var sx = (iw - sw) / 2 + (side === 'right' ? sw / 2 : 0);
+    actx.drawImage(media.img, sx, (ih - sh) / 2, sw / 2, sh, 0, 0, 24, 24);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(ambient, 0, 0, 24, 24, 0, 0, w, h);
+    ctx.fillStyle = 'rgba(6,8,14,0.62)';
     ctx.fillRect(0, 0, w, h);
-    var base = imageIndex * 4 + (side === 'left' ? 0 : 2);
-    var size = w * 0.66;
-    var xa = side === 'left' ? w * 0.07 : w * 0.27;
-    var xb = side === 'left' ? w * 0.27 : w * 0.07;
-    drawSquare(ctx, frameOf(abi[base]), xa, h * 0.05, size);
-    drawSquare(ctx, frameOf(abi[base + 1]), xb, h * 0.52, size);
+    var scale = h / Math.max(iw, ih);
+    var dw = iw * scale;
+    var dh = ih * scale;
+    ctx.drawImage(media.img, (side === 'right' ? 0 : w) - dw / 2, (h - dh) / 2, dw, dh);
   }
 
-  function paint(f, index, pixel) {
+  function usableImage(m) {
+    return m.el.complete && m.el.naturalWidth > 0;
+  }
+
+  function mediaFor(spread, side) {
+    if (spread.bg === 'salo') {
+      return { img: frameOf(salo[spread.pair][imageIndex]), kind: 'spine' };
+    }
+    var left = manu[0][imageIndex];
+    var right = manu[1][imageIndex];
+    if (usableImage(left) && usableImage(right)) {
+      return { img: side === 'right' ? right.el : left.el, kind: 'page' };
+    }
+    if (usableImage(left)) return { img: left.el, kind: 'spine' };
+    return null;
+  }
+
+  function paint(f, index, pixel, now) {
     var spread = SPREADS[Math.floor(index / 2) + 1];
     if (!spread) return;
     var d = Math.min(devicePixelRatio || 1, 1.5);
@@ -405,6 +596,27 @@
     if (f.canvas.width !== w || f.canvas.height !== h) {
       f.canvas.width = w;
       f.canvas.height = h;
+      f.sig = '';
+      f.drops = null;
+    }
+    if (spread.bg === 'dark') {
+      if (f.sig !== 'dark') {
+        drawDark(f, w, h);
+        f.sig = 'dark';
+      }
+      return;
+    }
+    if (spread.bg === 'noise') {
+      if (f.sig !== 'noise') {
+        drawNoise(f, w, h);
+        f.sig = 'noise';
+      }
+      return;
+    }
+    var media = spread.bg === 'matrix' ? null : mediaFor(spread, f.side);
+    if (!media) {
+      drawMatrix(f, w, h, now);
+      return;
     }
     var block = Math.max(1, Math.round((pixel * w) / 640));
     var target = f.ctx;
@@ -418,34 +630,40 @@
       target = sctx;
     }
     target.imageSmoothingEnabled = true;
-    if (spread.type === 'salo') drawSalo(target, tw, th, f.side, spread.pair);
-    else drawAbi(target, tw, th, f.side);
+    drawMedia(target, media, tw, th, f.side);
     if (block > 1) {
       f.ctx.imageSmoothingEnabled = false;
       f.ctx.drawImage(scratch, 0, 0, tw, th, 0, 0, w, h);
     }
-    f.ctx.fillStyle = 'rgba(8,10,16,' + (spread.type === 'salo' ? 0.45 : 0.3) + ')';
-    f.ctx.fillRect(0, 0, w, h);
   }
 
   function visibleFields(now) {
     var set = {};
     var recent = now - lastChange < 1200;
-    [pos].concat(recent ? [lastPos] : []).forEach(function (p) {
-      if (LEFT_PAGE[p] >= 0) set[LEFT_PAGE[p]] = true;
-      if (RIGHT_PAGE[p] >= 0) set[RIGHT_PAGE[p]] = true;
+    [pos].concat(recent ? [lastPos] : []).forEach(function (q) {
+      if (LEFT_PAGE[q] >= 0) set[LEFT_PAGE[q]] = true;
+      if (RIGHT_PAGE[q] >= 0) set[RIGHT_PAGE[q]] = true;
     });
     return set;
   }
 
+  var POSE_LABELS = {
+    SWAP_VERTICAL: 'Índice',
+    SWAP_HORIZONTAL: 'Índice y medio',
+    ABIERTA: 'Mano abierta',
+    PINZA: 'Pinza'
+  };
+
   function describe() {
     var spread = SPREADS[pos];
     if (!spread) return '—';
-    if (spread.type === 'salo') return 'Salo ' + (spread.pair + 1) + ' ' + 'AB'.charAt(imageIndex);
-    return 'Abi ' + (imageIndex === 0 ? '1-4' : '5-8') + ' ' + 'AB'.charAt(imageIndex);
+    if (spread.bg === 'salo') return 'Salo ' + (spread.pair + 1) + ' ' + 'AB'.charAt(imageIndex);
+    if (spread.gifs) return 'Abi ' + 'AB'.charAt(imageIndex);
+    if (spread.bg === 'manu') return 'Manu ' + 'AB'.charAt(imageIndex);
+    return spread.bg === 'noise' ? 'Ruido' : '—';
   }
 
-  function loop(now) {
+  function step(now) {
     syncVideos(now);
     if (isOpen()) {
       var lm = null;
@@ -453,18 +671,31 @@
         if (tracker.ready()) lm = tracker.detect(video, now);
         drawMirror(lm);
       }
-      updateState(lm, now);
+      applyGesture(lm, now);
       var pixel = smooth.update();
       var set = visibleFields(now);
       for (var i = 0; i < fields.length; i++) {
-        if (set[i]) paint(fields[i], i, pixel);
+        if (set[i]) paint(fields[i], i, pixel, now);
       }
-      hudGesture.textContent = gestureName;
+      var pageWidth = pages[0].clientWidth;
+      setBlock(Math.round((pixel * pageWidth) / 640));
+      book.classList.toggle('notext', manualHide);
+      hudGesture.textContent = POSE_LABELS[poseName] || '—';
       hudPixel.textContent = pixel.toFixed(1);
       hudImage.textContent = describe();
+    }
+  }
+
+  function loop(now) {
+    try {
+      step(now);
+    } catch (err) {
+      console.error(err);
     }
     requestAnimationFrame(loop);
   }
 
+  render();
+  fitBook();
   requestAnimationFrame(loop);
 })();

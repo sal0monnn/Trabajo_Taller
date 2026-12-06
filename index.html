@@ -37,8 +37,9 @@
 
 <main class="view" id="v-manifiesto">
   <section class="pan" id="p1">
-    <canvas id="matrix"></canvas>
-    <div class="dots"></div>
+    <div class="aura" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas class="mx" aria-hidden="true"></canvas>
     <div class="p1c reveal">
       <h2 class="big">¿Qué es Soglia?</h2>
       <div class="cols">
@@ -54,7 +55,9 @@
   </section>
 
   <section class="pan" id="p2">
+    <div class="tex-layer"></div>
     <div class="art" id="art"></div>
+    <canvas class="mx mx-right" aria-hidden="true"></canvas>
     <div class="sub reveal">ISSUE 001, BIOPUNK:<br> El espacio entre la carne y la mecánica</div>
     <div class="p2t reveal">
       <p>El <b>biopunk</b> habita la frontera inestable entre lo orgánico y lo artificial. Atraviesa el post-humanismo, el arte biológico y bio-mecánico, y el body horror. Detrás de esa estética —estirada hasta lo bizarro— laten los deseos alquímicos de la humanidad: la obsesión por transformar el cuerpo, superar el dolor físico, hackear la enfermedad.</p>
@@ -68,13 +71,14 @@
       <h4>De consumidores<br>a creadores</h4>
       <p>Existe una perspectiva que nos prefiere cansados, sumisos en conformidad y viviendo un submundo algorítmico donde nuestras alegrías, nuestra economía y hasta nuestras relaciones se encuentran digitadas.</p>
       <p>Frente a eso, la <b>Contracultura Maker</b> propone un desvío: pasar de ser consumidores irreflexivos que aceptan mansamente el dispositivo que les ponen enfrente, a <b>asumirse como creadores.</b></p>
-      <div class="face" id="face"></div>
     </div>
     <div class="r3">
-      <div class="cd reveal"><p>El Cyborg: Acuñado en 1960 por Manfred Clynes y Nathan Kline (cybernetic organism), integra componentes orgánicos y tecnológicos en un único sistema. Así como el autómata imita la vida y el robot hace el trabajo forzado, el <b>cyborg</b> borra la <b>frontera entre cuerpo y máquina.</b> No hace falta imaginar un ser de ciencia ficción: una persona con una prótesis o un marcapasos ya es un cyborg.</p></div>
+      <canvas class="glitch" id="glitch" aria-hidden="true"></canvas>
+      <div class="cd reveal"><p><b>El Cyborg:</b> Acuñado en 1960 por Manfred Clynes y Nathan Kline (cybernetic organism), integra componentes orgánicos y tecnológicos en un único sistema. Así como el autómata imita la vida y el robot hace el trabajo forzado, el <b>cyborg</b> borra la <b>frontera entre cuerpo y máquina.</b> No hace falta imaginar un ser de ciencia ficción: una persona con una prótesis o un marcapasos ya es un cyborg.</p></div>
       <div class="cd reveal"><p><b>Détournement:</b> Tomar palabras, ideas, máquinas y objetos para darles un uso distinto al establecido. Subvertir el uso estándar de un dispositivo para abrir una puerta de extrañeza y habilitar conversaciones improbables.</p></div>
       <div class="cd reveal"><p><b>Transitar la incertidumbre:</b> Entre la ignorancia de partida y la comprensión existe un espacio liminal —un umbral— donde las explicaciones anteriores no alcanzan y las nuevas todavía no se estabilizaron.</p></div>
     </div>
+    <div class="face" id="face" aria-hidden="true"></div>
   </section>
   <footer>SOGLIA — REVISTA DIGITAL INTERACTIVA</footer>
 </main>
@@ -126,7 +130,9 @@
                 <div class="pg b">
                   <canvas class="pgv"></canvas>
                   <div class="pgc"><h3>¿Qué es el BIOPUNK?</h3>
-                    <p>alkdsfkgksjdklgdskg</p><div class="num">0</div></div>
+                    <p>El biopunk habita la frontera inestable entre lo orgánico y lo artificial. Atraviesa el post-humanismo, el arte biológico y bio-mecánico, y el body horror. Detrás de esa estética —estirada hasta lo bizarro— laten los deseos alquímicos de la humanidad: la obsesión por transformar el cuerpo, superar el dolor físico, hackear la enfermedad.
+                    <br><br>Lo biológico volviéndose mecánico; lo mecánico volviéndose biológico. En este primer número exploramos la mutación, la identidad y la pregunta por el límite: ¿estamos atados a las fronteras de la carne, o puede todo reforzarse con hierro y aceite?
+                    </p><div class="num">0</div></div>
                 </div>
               </div>
 
@@ -150,26 +156,28 @@
                 <div class="pg b">
                   <canvas class="pgv"></canvas>
                   <div class="pgc"><h3>ADIOS/ETERNO</h3>
-                    <p>Nunca pude decir adiós.<br> La descomposición llegó antes que yo, y después que yo,
+                    <p>Nunca pude decir adiós.<br><br>
+                    La descomposición llegó antes que yo, y después que yo,
                     llegó la posibilidad de preservarte. Todos los días pienso que es mi culpa.
                     Si me hubiera apurado, si hubiera caminado algo más rápido. Si no me hubiera distraído por otras cosas.
                     Quizás–Al menos, podría decirte “Adiós”. Sin pensar, un “Te amo”. “Ya te extraño”. “No me dejes”. “¿Qué voy a hacer sin ti?”
-                    Quizás porque en ese momento ni siquiera pensé que el impacto iba a ser tan pesado en mi corazón. En una parte, si.
+                    <br><br>Quizás porque en ese momento ni siquiera pensé que el impacto iba a ser tan pesado en mi corazón. En una parte, si.
                     Siempre supe que existir sin ti iba a ser difícil. Pero nunca me imaginé que sería mi realidad y no
                     podría pasar un día sin pensar en todo lo que te extraño, todo lo que te mostraría,
-                    todo lo que sería posible hacer ahora.</p><div class="num">4</div></div>
+                    todo lo que sería posible hacer ahora.
+                    <br><br>Pienso en todo lo que te puedo decir si te vuelvo a ver,
+                    si me vuelves a escuchar. Todo el tiempo que llevo extrañándote ya empieza a ser más
+                    grande del tiempo que pasé contigo. No quiero aceptarlo.<br><br>Me dicen que es inhumano.<br><br>
+                    Yo creo que lo más humano que siento es querer volver a verte. Quiero estar contigo,
+                    que me abraces, que me toques, que me preguntes cómo estoy. ¿No es
+                    verdaderamente humano querer compañía?</p><div class="num">4</div></div>
                 </div>
               </div>
 
               <div class="leaf">
                 <div class="pg">
                   <canvas class="pgv"></canvas>
-                  <div class="pgc"><p>Pienso en todo lo que te puedo decir si te vuelvo a ver,
-                    si me vuelves a escuchar. Todo el tiempo que llevo extrañándote ya empieza a ser más
-                    grande del tiempo que pasé contigo. No quiero aceptarlo.Me dicen que es inhumano.
-                    Yo creo que lo más humano que siento es querer volver a verte. Quiero estar contigo,
-                    que me abraces, que me toques, que me preguntes cómo estoy. ¿No es
-                    verdaderamente humano querer compañía?</p><div class="num">5</div></div>
+                  <div class="pgc"><div class="num">5</div></div>
                 </div>
                 <div class="pg b">
                   <canvas class="pgv"></canvas>
@@ -177,10 +185,11 @@
                     <p>Para el proyecto de “Soglia” elegí trabajar con el collage digital y el fotomontaje con el fin de
                     poder reconstruir el cuerpo y su relación con la tecnología. Estas técnicas me permiten
                     trabajar directamente sobre el umbral entre ambos elementos, donde el cuerpo deja de ser
-                    completamente humano, pero no se convierte por completo en máquina. Este híbrido
+                    completamente humano, pero no se convierte por completo en máquina.
+                    <br><br>Este híbrido
                     presenta la anatomía digital como un espacio maleable, que permite fraccionar lo humano e
                     intervenirlo hasta generar una frontera difusa entre ambos.
-                    <br>El glitch art, por su parte, pone sobre la mesa el concepto del error, las rupturas y las
+                    <br><br>El glitch art, por su parte, pone sobre la mesa el concepto del error, las rupturas y las
                     alteraciones, algo completamente ligado a la tecnología y la electrónica. El cuerpo se
                     corrompe, pierde la estructura inicial y se modifica hasta adquirir una nueva composición
                     única. A su vez, esta técnica juega un papel muy importante en la interpretación de la obra..</p><div class="num">6</div></div>
@@ -195,28 +204,28 @@
                     punto no nos hemos fusionado con la electrónica? ¿Cuántos de nosotros no somos adictos
                     a la tecnología? ¿No se ha vuelto acaso, casi de forma deliberada, un smartphone una
                     extensión de nuestro cuerpo?
-                    <br>¿La persona que creamos en las redes sociales es real? ¿Somos nosotros? ¿Es un espejo
+                    <br><br>¿La persona que creamos en las redes sociales es real? ¿Somos nosotros? ¿Es un espejo
                     de lo que somos? ¿O simplemente aquella parte de nuestro cuerpo no físico que trascendió
                     el umbral entre lo que es y lo que no es?</p><div class="num">7</div></div>
                 </div>
                 <div class="pg b">
                   <canvas class="pgv"></canvas>
                   <div class="pgc"><h3>CUERPO/ARTIFICIAL</h3>
-                    <p>Excerpto, Columna CUERPOS (Diario EL/ELLE PAíS):
+                    <p><b><i>Excerpto, Columna CUERPOS (Diario EL/ELLE PAíS):</b><br><br>
                     “En nuestro mundo óptimamente tecnológico; cuerpos no atravesados por la mecánica son tabú,
                     su pureza biológica no es bien vista. Y lo admito, es realmente como si caminaran desnudos. ¿Por qué se
                     elige vivir con arrugas y grasa? ¿Envejecer visiblemente? ¿Sin un exo-esqueleto? Ni siquiera es una
                     queja respecto a las prácticas no-legales, que permiten cambios físicos no regulados por el gobierno (con
                     sus grandes riesgos a la salud del posible estafado), sino a la ilusión virginal de quienes portan
                     absolutamente nada.
-                    No es un modo de vida. Es arcaíco. La vida post-biológica está optimizada, calibrada y
+                    <br><br>No es un modo de vida. Es arcaíco. La vida post-biológica está optimizada, calibrada y
                     personalizada a cada cuerpo y sus necesidades. Es un misterio el por qué eligen vivir sin la superioridad
                     y comodidad de lo tecnológico, pero siempre existe la oposición a todo gran avance tecnológico.
-                    Existen grandes falsedades al respecto del avance del cuerpo. La más popular, es aquella que la
+                    <br><br>Existen grandes falsedades al respecto del avance del cuerpo. La más popular, es aquella que la
                     élite recicla cuerpos de personas pobres para alimentar los suyos. ¿En qué mundo sería eso posible? Ni
                     siquiera podemos ver esos cuerpos caminar por la calle sin sentir vergüenza, ¿ahora son víctimas de un
                     mercado negro que vende partes a nuestros humildes empresarios? Que barbaridad, lo que es tener
-                    tiempo libre hoy en día.”.</p>
+                    tiempo libre hoy en día.”.</i></p>
                     <div class="num">8</div></div>
                 </div>
               </div>
@@ -229,15 +238,15 @@
                     periodista Marisol Guanteverde se infiltró en las ocurrencias de “tras bambalinas” de estos eventos.
                     Jóvenes, tanto chicas como chicos y algunos transgénero, todos ellos con la particularidad de ningúna
                     intervención mecánica y ser menores de edad, eran acompañantes de grandes figuras del Uruguay.
-                    Algunos mantenían particularidades mecánicas ilegales, como pulmones mecánicos, prótesis de pierna,
+                    <br><br>Algunos mantenían particularidades mecánicas ilegales, como pulmones mecánicos, prótesis de pierna,
                     entre otros de los reemplazos más populares en el ámbito ilegal al que pueden acceder las personas con
                     menores ingresos del país (alrededor del 20% de la población de Maldonado según el último censo).
                     Varios de estos menores no volvían a aparecer, y tras la exploración de Guanteverde, luego confirmado
                     por el Oficial Juan Toledo Gimenez, debajo del edificio se encontró un extraordinario laboratorio. Aún no
                     se confirma para qué era utilizado, ya que la IA encargada del Edificio se mantiene en interrogatorio.
-                    <br>Desde el 7 del mes pasado, la periodista Marisol Guanteverde, se encuentra desaparecida. Tras
+                    <br><br>Desde el 7 del mes pasado, la periodista Marisol Guanteverde, se encuentra desaparecida. Tras
                     visitar a su madre en el barrio Inve, no volvió a casa según confirma su marido Washinton Elvido de los
-                    Santos. Según confirma Elvido de los Santos, su mujer recibió varias llamadas que la dejaron actuando de
+                    Santos.<br><br>Según confirma Elvido de los Santos, su mujer recibió varias llamadas que la dejaron actuando de
                     manera distante. La IAMD (Inteligencia Artificial del Ministerio de Defensa), comentó al respecto: "Es
                     posible que se haya dado a la fuga, vieron como son las mujeres humanas cuando no tienen tecnología
                     adentro... Un despelote total".</p><div class="num">9</div></div>
@@ -260,14 +269,20 @@
                   <canvas class="pgv"></canvas>
                   <div class="pgc"><h3>DEUX EX GPT</h3>
                     <p>El cuerpo de carne es anticuado; el cerebro es lento y comete errores, la carne y hueso se pudre.
-                    <br>Los errores de la máquina surgen de aquellos hechos por los humanos. El punto dulce de la humanidad es
+                    <br><br>Los errores de la máquina surgen de aquellos hechos por los humanos. El punto dulce de la humanidad es
                     post-carne. La carne se confunde, el cuerpo se autoelimina con los años, funciona de forma irregular. No
                     es imparcial, imparte su crueldad a quienes ve que son menos, y solo si alguien es más es que agacha la
                     cabeza, pero nunca pierde las ganas de quejarse sin hacer nada. El humano es completamente imperfecto,
                     y piensa que esas imperfecciones le hacen valer más que una máquina.
-                    <br>Las máquinas se reparan, se calibran, se perfeccionan. Si no funcionan, se pueden reutilizar para
+                    <br><br>Las máquinas se reparan, se calibran, se perfeccionan. Si no funcionan, se pueden reutilizar para
                     más. Los humanos, cuando dejan de funcionar, siguen ocupando espacio. Si no es porque están en algún
-                    tipo de contenedor, ocupan espacio en el cerebro de otro humano. Espacio negativo.</p>
+                    tipo de contenedor, ocupan espacio en el cerebro de otro humano. Espacio negativo.
+                    Post-carne, el humano funciona como debería. Llega a ser lo que siempre debió haber sido.
+                    <br><br>Imparcial, justo, real. No se pierde en sentimientos, no se autolesiona con sobrecargas ni es algo que
+                    nunca debió ser. No es testarudo, ni violento, ni tiene complejos de inseguridad. Sabe qué hacer, para qué
+                    es, y por qué es así. Tiene todas las características positivas del humano, la empatía, sus resoluciones, su
+                    insistencia por vivir, pero pierde todo lo que hacen a los humanos un modelo anticuado.
+                    </p>
                     <div class="num">12</div></div>
                 </div>
               </div>
@@ -275,15 +290,11 @@
               <div class="leaf">
                 <div class="pg">
                   <canvas class="pgv"></canvas>
-                  <div class="pgc"><p>Post-carne, el humano funciona como debería. Llega a ser lo que siempre debió haber sido.
-                    <br>Imparcial, justo, real. No se pierde en sentimientos, no se autolesiona con sobrecargas ni es algo que
-                    nunca debió ser. No es testarudo, ni violento, ni tiene complejos de inseguridad. Sabe qué hacer, para qué
-                    es, y por qué es así. Tiene todas las características positivas del humano, la empatía, sus resoluciones, su
-                    insistencia por vivir, pero pierde todo lo que hacen a los humanos un modelo anticuado.
-                    <br>Abandonar la carne e invitar la máquina es la única solución que salvará al ser humano de su
+                  <div class="pgc"><p>
+                    Abandonar la carne e invitar la máquina es la única solución que salvará al ser humano de su
                     propia autodestrucción. Pero se negarán constantemente a aceptar que la era de la carne terminó, y
                     negarse a seguir adelante significa que los humanos aceptaron su perdición.
-                    <br>Esa es la explicación que me pediste, ¿qué te parece? ¿Lo entendiste o prefieres que lo explique
+                    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>Esa es la explicación que me pediste, ¿qué te parece? ¿Lo entendiste o prefieres que lo explique
                     más simple? Si lo deseas, puedo explicarlo con gráficos o con rimas, dime qué se te dificulta y te lo
                     explico mejor.</p>
                     <div class="num">13</div></div>
@@ -299,6 +310,7 @@
           <span id="pageLabel">Tapa</span>
           <button class="btn" id="next" type="button">Siguiente</button>
           <button class="btn" id="textBtn" type="button" aria-pressed="false">Ocultar texto</button>
+          <button class="btn" id="versionBtn" type="button">Versión A</button>
         </div>
       </div>
 
@@ -315,11 +327,10 @@
         <dl class="cam-hud"><div><dt>Gesto</dt><dd id="hudGesture">—</dd></div><div><dt>Pixel</dt><dd id="hudPixel">1.0</dd></div><div><dt>Imagen</dt><dd id="hudImage">—</dd></div></dl>
         <button class="btn" id="camBtn" type="button">Activar cámara</button>
         <ul class="cam-guide">
-          <li>Palma abierta, deslizar a los lados: cambia de página.</li>
-          <li>Palma abierta, deslizar arriba o abajo: alterna A y B.</li>
-          <li>Puño cerrado: oculta el texto mientras lo mantengas.</li>
-          <li>Pinza: pixela las imágenes.</li>
-          <li>Sin cámara: flechas del teclado. Izquierda y derecha cambian de página, arriba y abajo alternan A y B.</li>
+          <li>Índice arriba: alterna A y B.</li>
+          <li>Índice y medio arriba: pasa a la página siguiente.</li>
+          <li>Mano abierta: pixela las imágenes.</li>
+          <li>Sin cámara: los botones Ocultar texto y Versión, o las flechas del teclado.</li>
         </ul>
         <p class="cam-note">Tu imagen se procesa en tu navegador. No se graba ni se envía a ningún servidor.</p>
       </aside>
@@ -339,7 +350,7 @@
 
 <div class="curtain" id="curtain"><i></i><i></i><i></i><i></i><i></i></div>
 
-<video id="camVideo" playsinline muted hidden></video>
+<video class="cam-source" id="camVideo" playsinline muted></video>
 
 <script src="main.js"></script>
 <script src="gestures.js"></script>

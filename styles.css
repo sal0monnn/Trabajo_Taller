@@ -5,10 +5,10 @@
   --bg: #0f1219;
   --ink: #f4f1fa;
   --tex-bg: #3b3a63;
-  --lilac: #c06ccc;
-  --lilac-soft: #b9a0ff;
-  --mint: #7fd1a0;
-  --line: #2a3040;
+  --lilac: #e26eff;
+  --lilac-soft: #bba2ff;
+  --mint: #62cfa6;
+  --line: #131a2d;
   --muted: #a9a6c0;
   --red: #e8083e;
   --sans: "Lexend", "Segoe UI", system-ui, sans-serif;
@@ -118,7 +118,7 @@ nav a:focus-visible::after {
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: calc(100svh - 72px);
+  height: calc(100svh - 72px);
   overflow: hidden;
   background: var(--tex-bg);
 }
@@ -145,7 +145,7 @@ nav a:focus-visible::after {
 
 .coil-wrap {
   position: relative;
-  width: 100%;
+  width: min(100%, calc((100svh - 72px) * 0.6 * 1.6));
   aspect-ratio: 16 / 10;
 }
 
@@ -269,6 +269,7 @@ nav a:focus-visible::after {
 
 .pan {
   position: relative;
+  isolation: isolate;
   display: grid;
   align-items: center;
   min-height: calc(100svh - 72px);
@@ -288,6 +289,7 @@ nav a:focus-visible::after {
 
 .big {
   margin: 0;
+  font-family: "MuseoModerno", var(--sans);
   font: 400 clamp(2.2rem, 6.6vw, 5.4rem) / 1.05 var(--sans);
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -306,23 +308,71 @@ nav a:focus-visible::after {
 }
 
 #p1 {
-  background: var(--bg);
+  background: #0b0d14;
 }
 
-#matrix {
+.mx {
   position: absolute;
   top: 0;
   left: 0;
-  width: min(34%, 400px);
+  width: min(34%, 420px);
   height: 100%;
 }
 
-.dots {
+.mx-right {
+  right: 0;
+  left: auto;
+  width: min(12%, 150px);
+}
+
+.tex-layer {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, rgba(130, 165, 140, 0.5) 1.3px, transparent 1.9px) 0 0 / 7px 7px;
-  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 65% 50%, #000 30%, transparent 72%);
-  mask-image: radial-gradient(ellipse 55% 60% at 65% 50%, #000 30%, transparent 72%);
+  background-image: url("img/backgroundMain.jpg"), url("backgroundMain.jpg");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.aura {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 40% 45% at 68% 50%, rgba(80, 210, 150, 0.32), transparent 70%),
+    radial-gradient(ellipse 36% 40% at 42% 62%, rgba(160, 80, 220, 0.34), transparent 70%),
+    radial-gradient(ellipse 30% 34% at 86% 22%, rgba(70, 130, 230, 0.26), transparent 70%);
+  filter: blur(24px);
+  animation: aura-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aura-drift {
+  from {
+    transform: translate(-3%, -2%) scale(1);
+  }
+
+  to {
+    transform: translate(3%, 2%) scale(1.12) rotate(4deg);
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 -0.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity: 0.35;
+  pointer-events: none;
+  animation: grain-shift 0.8s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 220px 110px;
+  }
 }
 
 .p1c {
@@ -346,18 +396,16 @@ nav a:focus-visible::after {
 
 #p2 {
   align-items: end;
-  background: #0a0c12;
+  background: #262a35;
 }
 
 .art {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 48% 44%, #fff 0, #9be9ff 3%, rgba(60, 170, 255, 0.55) 11%, transparent 24%),
-    radial-gradient(ellipse 30% 22% at 20% 52%, #c9a07c, transparent 70%),
-    radial-gradient(ellipse 38% 24% at 80% 46%, rgba(40, 210, 220, 0.75), transparent 70%),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 9px),
-    #10131c;
+  background-image: url("img/hands.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
   will-change: transform;
 }
 
@@ -400,7 +448,7 @@ nav a:focus-visible::after {
   flex-direction: column;
   justify-content: center;
   padding: clamp(24px, 4vw, 56px);
-  background: var(--red);
+  z-index: 2;
 }
 
 .l3 h2 {
@@ -426,17 +474,17 @@ nav a:focus-visible::after {
 
 .face {
   position: absolute;
-  top: 4%;
-  right: 0;
-  bottom: 4%;
-  width: 52%;
-  background:
-    repeating-linear-gradient(100deg, transparent 0 14px, #000 14px 16px, transparent 16px 40px),
-    repeating-linear-gradient(10deg, transparent 0 30px, #000 30px 33px);
-  opacity: 0.85;
+  top: 2%;
+  bottom: 2%;
+  left: 50%;
+  z-index: 1;
+  width: min(44%, 640px);
+  background-image: url("img/face.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transform: translateX(-50%);
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 45% 50% at 50% 50%, #000 50%, transparent 75%);
-  mask-image: radial-gradient(ellipse 45% 50% at 50% 50%, #000 50%, transparent 75%);
 }
 
 .r3 {
@@ -446,12 +494,23 @@ nav a:focus-visible::after {
   justify-content: center;
   gap: 22px;
   padding: clamp(20px, 4vw, 50px);
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 5px),
-    linear-gradient(135deg, #2b1f6b, #d4194d 45%, #1c8f4a 70%, #2540ff);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.glitch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
 }
 
 .cd {
+  position: relative;
+  z-index: 1;
   padding: 16px 20px;
   border: 2px solid #000;
   border-radius: 14px;
@@ -670,7 +729,7 @@ nav a:focus-visible::after {
   font: 0.68rem var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ffd9a8;
+  color: #ffebd2;
   text-shadow: 0 0 8px #000, 0 0 14px #000;
   opacity: 0;
   transform: translateX(-50%);
@@ -685,16 +744,16 @@ nav a:focus-visible::after {
 
 .log-card {
   position: absolute;
-  right: clamp(14px, 3vw, 40px);
-  bottom: clamp(14px, 3vw, 40px);
+  top: clamp(14px, 3vw, 36px);
+  right: clamp(14px, 3vw, 36px);
   z-index: 3;
-  width: min(430px, calc(100% - 28px));
-  max-height: min(58%, 520px);
+  width: clamp(290px, 30vw, 420px);
+  max-height: calc(100% - clamp(28px, 6vw, 72px));
   padding: 22px;
   overflow: auto;
   border: 1px solid rgba(192, 108, 204, 0.5);
   border-radius: 14px;
-  background: rgba(8, 4, 16, 0.84);
+  background: rgba(8, 4, 16, 0.86);
   backdrop-filter: blur(6px);
 }
 
@@ -718,8 +777,13 @@ nav a:focus-visible::after {
   color: var(--mint);
 }
 
+body[data-view="inicio"],
+body[data-view="log"] {
+  overflow: hidden;
+}
+
 @media (min-width: 1001px) {
-  body.lock {
+  body[data-view="archivo-1"] {
     overflow: hidden;
   }
 }
@@ -776,11 +840,10 @@ nav a:focus-visible::after {
 .stage-box {
   min-height: 0;
   min-width: 0;
-  container-type: size;
 }
 
 .scene {
-  --w: min(calc(100cqh - 6px), calc(50cqw - 6px));
+  --w: 300px;
   --h: var(--w);
   display: flex;
   align-items: center;
@@ -810,12 +873,6 @@ nav a:focus-visible::after {
   cursor: pointer;
 }
 
-.pg,
-.pg * {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
 .pg {
   position: absolute;
   inset: 0;
@@ -824,13 +881,22 @@ nav a:focus-visible::after {
   color: #ece9f5;
   font-size: calc(var(--w) * 0.0225);
   line-height: 1.4;
-  transform: translateZ(0.5px);
+  transition: visibility 0s linear 0.425s;
   box-shadow: inset 8px 0 14px -10px rgba(0, 0, 0, 0.8);
 }
 
 .pg.b {
-  transform: rotateY(180deg) translateZ(0.5px);
+  visibility: hidden;
+  transform: rotateY(180deg);
   box-shadow: inset -8px 0 14px -10px rgba(0, 0, 0, 0.8);
+}
+
+.leaf.fl > .pg:not(.b) {
+  visibility: hidden;
+}
+
+.leaf.fl > .pg.b {
+  visibility: visible;
 }
 
 .pgv {
@@ -876,7 +942,17 @@ nav a:focus-visible::after {
   height: 100%;
   padding: 7%;
   overflow: hidden;
-  text-shadow: 0 1px 6px #000, 0 0 14px rgba(0, 0, 0, 0.9);
+  text-shadow:
+    -1.5px 0 0 #000,
+    1.5px 0 0 #000,
+    0 -1.5px 0 #000,
+    0 1.5px 0 #000,
+    -1.5px -1.5px 0 #000,
+    1.5px -1.5px 0 #000,
+    -1.5px 1.5px 0 #000,
+    1.5px 1.5px 0 #000,
+    0 0 8px #000,
+    0 0 16px rgba(0, 0, 0, 0.9);
   transition: opacity 0.35s;
 }
 
@@ -938,6 +1014,7 @@ nav a:focus-visible::after {
 
 .ctl {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 14px;
@@ -985,13 +1062,13 @@ nav a:focus-visible::after {
 #camView {
   width: 100%;
   height: 100%;
-  filter: grayscale(1) contrast(1.25) brightness(0.95);
+  filter: grayscale(1) contrast(1) brightness(0.95);
 }
 
 .cam-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(127, 209, 160, 0.55), rgba(192, 108, 204, 0.55));
+  background: linear-gradient(160deg, rgba(129, 237, 172, 0.55), rgba(192, 108, 204, 0.55));
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -999,7 +1076,7 @@ nav a:focus-visible::after {
 .cam-scan {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgba(8, 0, 30, 0.088) 0 1px, transparent 1px 3px);
   pointer-events: none;
 }
 
@@ -1178,7 +1255,7 @@ footer {
     margin-left: 0;
   }
 
-  #matrix {
+  .mx:not(.mx-right) {
     width: 100%;
     opacity: 0.35;
   }
@@ -1210,5 +1287,120 @@ footer {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+
+.cam-source {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.carousel {
+  margin-top: 1rem;
+}
+
+.car-stage {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media.missing::after {
+  content: "Falta " attr(data-name);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.car-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  font: 0.68rem var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.car-bar .btn {
+  padding: 0.45em 0.9em;
+  font-size: 0.62rem;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lb-stage {
+  width: min(78vh, 90vw);
+  height: min(78vh, 90vw);
+}
+
+.lb-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 0.7rem var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  transform: translateX(-50%);
+}
+
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+@media (max-width: 800px) {
+  .log-card {
+    top: auto;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    max-height: 60%;
   }
 }
