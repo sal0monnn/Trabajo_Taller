@@ -14,12 +14,33 @@
   var SPREADS = [
     null,
     { bg: 'noise' },
-    { bg: 'dark' },
-    { bg: 'salo', pair: 0 },
-    { bg: 'dark', gifs: { left: [[0, 1], [4, 5]], right: [[2, 3], [6, 7]] } },
-    { bg: 'salo', pair: 1 },
-    { bg: 'manu' },
-    { bg: 'salo', pair: 2 },
+    { bg: 'demo' },
+    {
+      bg: 'dark',
+      label: 'Salo 1',
+      layers: {
+        left: { mode: 'ambient', names: ['Salo1A', 'Salo1B'] },
+        right: { mode: 'stretch', names: ['Salo1A', 'Salo1B'] }
+      }
+    },
+    { bg: 'dark', label: 'Abi', gifs: { left: [[0, 1], [4, 5]], right: [[2, 3], [6, 7]] } },
+    {
+      bg: 'dark',
+      label: 'Salo 2',
+      layers: {
+        left: { mode: 'stretch', names: ['Salo2A', 'Salo2B'] },
+        right: { mode: 'stretch', names: ['Salo2B', 'Salo2A'] }
+      }
+    },
+    { bg: 'matrix' },
+    {
+      bg: 'dark',
+      label: 'Salo 3',
+      layers: {
+        left: { mode: 'stretch', names: ['Salo3A', 'Salo3B'] },
+        right: { mode: 'mirror', names: ['Salo3A', 'Salo3B'] }
+      }
+    },
     null
   ];
 
@@ -35,10 +56,13 @@
   var nextBtn = document.getElementById('next');
   var textBtn = document.getElementById('textBtn');
   var versionBtn = document.getElementById('versionBtn');
+  var dimBtn = document.getElementById('dimBtn');
   var pageLabel = document.getElementById('pageLabel');
+  var demoGesture = document.getElementById('demoGesture');
   var imageIndex = 0;
   var manualHide = false;
-  var gifBoxes = [];
+  var dimmed = false;
+  var mediaBoxes = [];
 
   function isOpen() {
     return view.classList.contains('show');
@@ -79,7 +103,7 @@
 
   function toggleImage() {
     imageIndex = 1 - imageIndex;
-    gifBoxes.forEach(function (box) {
+    mediaBoxes.forEach(function (box) {
       box.dataset.set = imageIndex;
     });
     updateVersion();
@@ -88,7 +112,7 @@
 
   function hasVersions() {
     var s = SPREADS[pos];
-    return !!s && (s.bg === 'salo' || s.bg === 'manu' || !!s.gifs);
+    return !!s && (s.bg === 'matrix' || s.bg === 'demo' || !!s.layers || !!s.gifs);
   }
 
   function updateVersion() {
@@ -102,6 +126,13 @@
     textBtn.textContent = manualHide ? 'Mostrar texto' : 'Ocultar texto';
   }
 
+  function toggleDim() {
+    dimmed = !dimmed;
+    dimBtn.setAttribute('aria-pressed', dimmed ? 'true' : 'false');
+    dimBtn.textContent = dimmed ? 'Aclarar fondo' : 'Oscurecer fondo';
+    book.classList.toggle('dim', dimmed);
+  }
+
   leaves.forEach(function (leaf, i) {
     leaf.addEventListener('click', function () {
       flip(i < pos ? -1 : 1);
@@ -113,6 +144,7 @@
   nextBtn.addEventListener('click', advance);
   textBtn.addEventListener('click', toggleText);
   versionBtn.addEventListener('click', toggleImage);
+  dimBtn.addEventListener('click', toggleDim);
 
   addEventListener('keydown', function (e) {
     if (!isOpen()) return;
@@ -120,6 +152,7 @@
     else if (e.key === 'ArrowLeft') flip(-1);
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') toggleImage();
     else if (e.key === 't' || e.key === 'T') toggleText();
+    else if (e.key === 'd' || e.key === 'D') toggleDim();
     else return;
     e.preventDefault();
   });
@@ -139,66 +172,7 @@
   addEventListener('resize', fitBook);
 
   var DIR = 'img/';
-  var VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'ogv'];
   var GIF_EXTENSIONS = ['gif', 'webp', 'png'];
-  var SALO_NAMES = [
-    ['Salo1A', 'Salo1B'],
-    ['Salo2A', 'Salo2B'],
-    ['Salo3A', 'Salo3B']
-  ];
-  var SALO_HUES = [
-    [25, 185],
-    [300, 150],
-    [40, 260]
-  ];
-
-  var cache = document.createElement('div');
-  cache.className = 'media-cache';
-  cache.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(cache);
-
-  function placeholder(width, height, hue, label) {
-    var c = document.createElement('canvas');
-    c.width = width;
-    c.height = height;
-    var x = c.getContext('2d');
-    var grad = x.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, 'hsl(' + hue + ',50%,12%)');
-    grad.addColorStop(1, 'hsl(' + (hue + 60) + ',60%,22%)');
-    x.fillStyle = grad;
-    x.fillRect(0, 0, width, height);
-    for (var i = 0; i < 120; i++) {
-      x.strokeStyle = 'hsla(' + (hue + Math.random() * 60) + ',80%,' + (35 + Math.random() * 35) + '%,0.5)';
-      x.lineWidth = 1 + Math.random() * (width / 250);
-      x.beginPath();
-      x.arc(Math.random() * width, Math.random() * height, 10 + Math.random() * (width / 8), 0, Math.PI * 2);
-      x.stroke();
-    }
-    x.fillStyle = 'rgba(255,255,255,0.75)';
-    x.font = Math.round(width / 50) + 'px monospace';
-    x.fillText(label, width / 40, height - width / 40);
-    return c;
-  }
-
-  function makeVideo(name) {
-    var el = document.createElement('video');
-    el.muted = true;
-    el.loop = true;
-    el.playsInline = true;
-    el.preload = 'metadata';
-    el.setAttribute('muted', '');
-    el.setAttribute('playsinline', '');
-    var i = 0;
-    function next() {
-      if (i >= VIDEO_EXTENSIONS.length) return;
-      el.src = DIR + name + '.' + VIDEO_EXTENSIONS[i];
-      i += 1;
-    }
-    el.addEventListener('error', next);
-    next();
-    cache.appendChild(el);
-    return el;
-  }
 
   function makeGif(name) {
     var el = new Image();
@@ -214,67 +188,42 @@
     return el;
   }
 
-  function frameOf(m) {
-    var ready = m.el.readyState >= 2 && m.el.videoWidth > 0;
-    return ready ? m.el : m.fallback;
-  }
-
-  var salo = SALO_NAMES.map(function (names, pair) {
-    return names.map(function (name, q) {
-      return {
-        el: makeVideo(name),
-        fallback: placeholder(800, 800, SALO_HUES[pair][q], 'Falta ' + DIR + name)
-      };
-    });
-  });
-
-  var MANU_NAMES = [
-    ['Manu1A', 'Manu1B'],
-    ['Manu2A', 'Manu2B']
-  ];
-  var IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
-
-  function makeImage(name) {
-    var el = new Image();
-    var i = 0;
-    function next() {
-      if (i >= IMAGE_EXTENSIONS.length) return;
-      el.src = DIR + name + '.' + IMAGE_EXTENSIONS[i];
-      i += 1;
-    }
-    el.addEventListener('error', next);
-    next();
-    return el;
-  }
-
-  var manu = MANU_NAMES.map(function (names) {
-    return names.map(function (name) {
-      return { el: makeImage(name) };
-    });
-  });
-
   var pages = [].slice.call(document.querySelectorAll('.pg')).filter(function (el) {
     return el.querySelector('.pgv');
   });
 
+  function addBox(page, extra) {
+    var box = document.createElement('div');
+    box.className = 'gifs' + (extra ? ' ' + extra : '');
+    box.dataset.set = imageIndex;
+    page.insertBefore(box, page.querySelector('.pgc'));
+    mediaBoxes.push(box);
+    return box;
+  }
+
   SPREADS.forEach(function (spread, o) {
-    if (!spread || !spread.gifs) return;
+    if (!spread) return;
     ['left', 'right'].forEach(function (side) {
-      var sets = spread.gifs[side];
-      if (!sets) return;
       var page = pages[2 * (o - 1) + (side === 'right' ? 1 : 0)];
-      var box = document.createElement('div');
-      box.className = 'gifs';
-      box.dataset.set = imageIndex;
-      sets.forEach(function (ids, k) {
-        ids.forEach(function (id, j) {
-          var img = makeGif('Abi' + (id + 1));
-          img.className = 's' + k + ' p' + j;
-          box.appendChild(img);
+      if (spread.gifs && spread.gifs[side]) {
+        var box = addBox(page, '');
+        spread.gifs[side].forEach(function (ids, k) {
+          ids.forEach(function (id, j) {
+            var img = makeGif('Abi' + (id + 1));
+            img.className = 's' + k + ' p' + j;
+            box.appendChild(img);
+          });
         });
-      });
-      page.insertBefore(box, page.querySelector('.pgc'));
-      gifBoxes.push(box);
+      }
+      var layer = spread.layers && spread.layers[side];
+      if (layer) {
+        var layerBox = addBox(page, 'layer ' + layer.mode);
+        layer.names.forEach(function (name, k) {
+          var img = makeGif(name);
+          img.className = 's' + k;
+          layerBox.appendChild(img);
+        });
+      }
     });
   });
 
@@ -287,7 +236,7 @@
     if (block === lastBlock) return;
     lastBlock = block;
     if (block <= 2) {
-      gifBoxes.forEach(function (box) {
+      mediaBoxes.forEach(function (box) {
         box.style.filter = 'none';
       });
       return;
@@ -299,30 +248,8 @@
     pixTile.setAttribute('width', size);
     pixTile.setAttribute('height', size);
     pixMorph.setAttribute('radius', half);
-    gifBoxes.forEach(function (box) {
+    mediaBoxes.forEach(function (box) {
       box.style.filter = 'url(#pix)';
-    });
-  }
-
-  function syncVideos(now) {
-    var wanted = {};
-    if (isOpen()) {
-      var recent = now - lastChange < 1200;
-      [pos].concat(recent ? [lastPos] : []).forEach(function (q) {
-        var s = SPREADS[q];
-        if (s && s.bg === 'salo') wanted[s.pair + '-' + imageIndex] = true;
-      });
-    }
-    salo.forEach(function (pair, a) {
-      pair.forEach(function (m, b) {
-        var el = m.el;
-        if (wanted[a + '-' + b]) {
-          if (el.preload !== 'auto') el.preload = 'auto';
-          if (el.paused) el.play().catch(function () {});
-        } else if (!el.paused) {
-          el.pause();
-        }
-      });
     });
   }
 
@@ -481,6 +408,7 @@
       side: i % 2 === 0 ? 'left' : 'right',
       sig: '',
       drops: null,
+      ver: 0,
       last: 0
     };
   });
@@ -513,77 +441,67 @@
   function drawMatrix(f, w, h, now) {
     if (now - f.last < 33) return;
     f.last = now;
+    var pink = imageIndex === 1;
     var size = Math.max(10, Math.round(w / 34));
     var cols = Math.ceil(w / size);
     var c = f.ctx;
-    if (!f.drops || f.drops.length !== cols) {
+    if (!f.drops || f.drops.length !== cols || f.ver !== imageIndex) {
+      f.ver = imageIndex;
       f.drops = [];
       for (var i = 0; i < cols; i++) f.drops.push(-Math.random() * 40);
-      c.fillStyle = '#040806';
+      c.fillStyle = pink ? '#0a0408' : '#040806';
       c.fillRect(0, 0, w, h);
     }
-    c.fillStyle = 'rgba(4,8,6,0.13)';
+    c.fillStyle = pink ? 'rgba(10,4,8,0.13)' : 'rgba(4,8,6,0.13)';
     c.fillRect(0, 0, w, h);
     c.font = size + 'px "JetBrains Mono", monospace';
     c.textBaseline = 'top';
     for (var k = 0; k < cols; k++) {
       var y = f.drops[k] * size;
-      c.fillStyle = '#16d65a';
+      c.fillStyle = pink ? '#ff2fa0' : '#16d65a';
       c.fillText(GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), k * size, y - size);
-      c.fillStyle = '#d6ffe4';
+      c.fillStyle = pink ? '#ffd6ef' : '#d6ffe4';
       c.fillText(GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length)), k * size, y);
       if (y > h && Math.random() > 0.97) f.drops[k] = 0;
       f.drops[k] += 0.55;
     }
   }
 
-  var ambient = document.createElement('canvas');
-  ambient.width = 24;
-  ambient.height = 24;
-  var actx = ambient.getContext('2d');
+  function drawDemo(ctx, w, h, side, now) {
+    var t = now * 0.001;
+    var a = imageIndex === 0;
+    var cx = side === 'left' ? w : 0;
+    var cy = h * 0.5;
+    var rings = 9;
+    var maxR = w * 1.15;
+    ctx.fillStyle = a ? '#06121a' : '#1a0a14';
+    ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = Math.max(2, w * 0.018);
+    for (var i = 0; i < rings; i++) {
+      var r = ((i + ((t * 0.6) % 1)) / rings) * maxR;
+      var alpha = Math.max(0, 1 - r / maxR);
+      ctx.strokeStyle = a ? 'hsla(' + (170 + i * 12) + ',90%,55%,' + alpha + ')' : 'hsla(' + (320 + i * 8) + ',90%,60%,' + alpha + ')';
+      ctx.beginPath();
+      if (a) ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      else ctx.rect(cx - r, cy - r, r * 2, r * 2);
+      ctx.stroke();
+    }
+  }
 
-  function drawMedia(ctx, media, w, h, side) {
-    var iw = media.img.videoWidth || media.img.naturalWidth || media.img.width;
-    var ih = media.img.videoHeight || media.img.naturalHeight || media.img.height;
-    if (media.kind === 'page') {
-      ctx.fillStyle = '#0b0e16';
-      ctx.fillRect(0, 0, w, h);
-      var fit = Math.min(w / iw, h / ih);
-      ctx.drawImage(media.img, (w - iw * fit) / 2, (h - ih * fit) / 2, iw * fit, ih * fit);
+  function renderPixelated(f, w, h, pixel, draw) {
+    var block = Math.max(1, Math.round((pixel * w) / 640));
+    if (block <= 1) {
+      f.ctx.imageSmoothingEnabled = true;
+      draw(f.ctx, w, h);
       return;
     }
-    var aspect = (2 * w) / h;
-    var sw = iw;
-    var sh = ih;
-    if (iw / ih > aspect) sw = ih * aspect;
-    else sh = iw / aspect;
-    var sx = (iw - sw) / 2 + (side === 'right' ? sw / 2 : 0);
-    actx.drawImage(media.img, sx, (ih - sh) / 2, sw / 2, sh, 0, 0, 24, 24);
-    ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(ambient, 0, 0, 24, 24, 0, 0, w, h);
-    ctx.fillStyle = 'rgba(6,8,14,0.62)';
-    ctx.fillRect(0, 0, w, h);
-    var scale = h / Math.max(iw, ih);
-    var dw = iw * scale;
-    var dh = ih * scale;
-    ctx.drawImage(media.img, (side === 'right' ? 0 : w) - dw / 2, (h - dh) / 2, dw, dh);
-  }
-
-  function usableImage(m) {
-    return m.el.complete && m.el.naturalWidth > 0;
-  }
-
-  function mediaFor(spread, side) {
-    if (spread.bg === 'salo') {
-      return { img: frameOf(salo[spread.pair][imageIndex]), kind: 'spine' };
-    }
-    var left = manu[0][imageIndex];
-    var right = manu[1][imageIndex];
-    if (usableImage(left) && usableImage(right)) {
-      return { img: side === 'right' ? right.el : left.el, kind: 'page' };
-    }
-    if (usableImage(left)) return { img: left.el, kind: 'spine' };
-    return null;
+    var tw = Math.max(1, Math.floor(w / block));
+    var th = Math.max(1, Math.floor(h / block));
+    scratch.width = tw;
+    scratch.height = th;
+    draw(sctx, tw, th);
+    f.ctx.imageSmoothingEnabled = false;
+    f.ctx.drawImage(scratch, 0, 0, tw, th, 0, 0, w, h);
   }
 
   function paint(f, index, pixel, now) {
@@ -599,11 +517,14 @@
       f.sig = '';
       f.drops = null;
     }
-    if (spread.bg === 'dark') {
-      if (f.sig !== 'dark') {
-        drawDark(f, w, h);
-        f.sig = 'dark';
-      }
+    if (spread.bg === 'matrix') {
+      drawMatrix(f, w, h, now);
+      return;
+    }
+    if (spread.bg === 'demo') {
+      renderPixelated(f, w, h, pixel, function (c, tw, th) {
+        drawDemo(c, tw, th, f.side, now);
+      });
       return;
     }
     if (spread.bg === 'noise') {
@@ -613,27 +534,9 @@
       }
       return;
     }
-    var media = spread.bg === 'matrix' ? null : mediaFor(spread, f.side);
-    if (!media) {
-      drawMatrix(f, w, h, now);
-      return;
-    }
-    var block = Math.max(1, Math.round((pixel * w) / 640));
-    var target = f.ctx;
-    var tw = w;
-    var th = h;
-    if (block > 1) {
-      tw = Math.max(1, Math.floor(w / block));
-      th = Math.max(1, Math.floor(h / block));
-      scratch.width = tw;
-      scratch.height = th;
-      target = sctx;
-    }
-    target.imageSmoothingEnabled = true;
-    drawMedia(target, media, tw, th, f.side);
-    if (block > 1) {
-      f.ctx.imageSmoothingEnabled = false;
-      f.ctx.drawImage(scratch, 0, 0, tw, th, 0, 0, w, h);
+    if (f.sig !== 'dark') {
+      drawDark(f, w, h);
+      f.sig = 'dark';
     }
   }
 
@@ -657,33 +560,34 @@
   function describe() {
     var spread = SPREADS[pos];
     if (!spread) return '—';
-    if (spread.bg === 'salo') return 'Salo ' + (spread.pair + 1) + ' ' + 'AB'.charAt(imageIndex);
-    if (spread.gifs) return 'Abi ' + 'AB'.charAt(imageIndex);
-    if (spread.bg === 'manu') return 'Manu ' + 'AB'.charAt(imageIndex);
+    var ab = 'AB'.charAt(imageIndex);
+    if (spread.label) return spread.label + ' ' + ab;
+    if (spread.bg === 'matrix') return 'Matriz ' + ab;
+    if (spread.bg === 'demo') return 'Demo ' + ab;
     return spread.bg === 'noise' ? 'Ruido' : '—';
   }
 
   function step(now) {
-    syncVideos(now);
-    if (isOpen()) {
-      var lm = null;
-      if (camOn) {
-        if (tracker.ready()) lm = tracker.detect(video, now);
-        drawMirror(lm);
-      }
-      applyGesture(lm, now);
-      var pixel = smooth.update();
-      var set = visibleFields(now);
-      for (var i = 0; i < fields.length; i++) {
-        if (set[i]) paint(fields[i], i, pixel, now);
-      }
-      var pageWidth = pages[0].clientWidth;
-      setBlock(Math.round((pixel * pageWidth) / 640));
-      book.classList.toggle('notext', manualHide);
-      hudGesture.textContent = POSE_LABELS[poseName] || '—';
-      hudPixel.textContent = pixel.toFixed(1);
-      hudImage.textContent = describe();
+    if (!isOpen()) return;
+    var lm = null;
+    if (camOn) {
+      if (tracker.ready()) lm = tracker.detect(video, now);
+      drawMirror(lm);
     }
+    applyGesture(lm, now);
+    var pixel = smooth.update();
+    var set = visibleFields(now);
+    for (var i = 0; i < fields.length; i++) {
+      if (set[i]) paint(fields[i], i, pixel, now);
+    }
+    var pageWidth = pages[0].clientWidth;
+    setBlock(Math.round((pixel * pageWidth) / 640));
+    book.classList.toggle('notext', manualHide);
+    var poseLabel = POSE_LABELS[poseName] || '—';
+    hudGesture.textContent = poseLabel;
+    hudPixel.textContent = pixel.toFixed(1);
+    hudImage.textContent = describe();
+    if (demoGesture) demoGesture.textContent = poseLabel + ' · pixel ' + pixel.toFixed(1);
   }
 
   function loop(now) {
