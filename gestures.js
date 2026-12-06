@@ -7,7 +7,7 @@
     'meñique': '#0000ff',
     'muñeca': '#ffffff'
   };
-
+ 
   var CONNECTIONS = {
     gordo: [[0, 1], [1, 2], [2, 3], [3, 4]],
     indice: [[0, 5], [5, 6], [6, 7], [7, 8]],
@@ -15,7 +15,7 @@
     anular: [[0, 13], [13, 14], [14, 15], [15, 16]],
     'meñique': [[0, 17], [17, 18], [18, 19], [19, 20]]
   };
-
+ 
   var FINGER_OF_POINT = {};
   Object.keys(CONNECTIONS).forEach(function (finger) {
     CONNECTIONS[finger].forEach(function (pair) {
@@ -24,59 +24,94 @@
     });
   });
   FINGER_OF_POINT[0] = 'muñeca';
-
+ 
   var TIPS = [4, 8, 12, 16, 20];
-  var KNUCKLES = [3, 6, 10, 14, 18];
-
-  function fingersUp(lm) {
-    return TIPS.map(function (tip, i) {
-      return lm[tip].y < lm[KNUCKLES[i]].y ? 1 : 0;
-    });
+ 
+  function dist(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
   }
-
-  function pinch(lm) {
-    return Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y);
+ 
+  function extended(lm, tip, pip) {
+    return dist(lm[tip], lm[0]) > dist(lm[pip], lm[0]) * 1.05;
   }
-
-  function sum(list) {
-    return list.reduce(function (a, b) {
-      return a + b;
-    }, 0);
+ 
+  function classify(lm) {
+    var size = dist(lm[0], lm[9]) || 1;
+    var up = [extended(lm, 8, 6), extended(lm, 12, 10), extended(lm, 16, 14), extended(lm, 20, 18)];
+    var count = up.filter(Boolean).length;
+    var others = up[1] || up[2] || up[3];
+    if (dist(lm[4], lm[8]) / size < 0.32 && others) return 'PINZA';
+    if (count === 0) return 'PUÑO';
+    if (count >= 3) return 'PALMA';
+    return 'NONE';
   }
-
-  function recognize(lm) {
-    var up = fingersUp(lm);
-    var distance = pinch(lm);
-    var total = sum(up);
-    var rest = sum(up.slice(1));
-    if (up[1] === 1 && up[2] === 1 && rest === 2) return { name: 'SWAP_HORIZONTAL', pixel: 8 };
-    if (up[1] === 1 && rest === 1) return { name: 'SWAP_VERTICAL', pixel: 8 };
-    if (distance < 0.05) return { name: 'PINZA', pixel: 1 };
-    if (total >= 4) return { name: 'ABIERTA', pixel: 25 };
-    return { name: '—', pixel: 1 };
+ 
+  var STABLE_FRAMES = 4;
+  var SWIPE_WINDOW = 450;
+  var SWIPE_COOLDOWN = 800;
+ 
+  function createRecognizer() {
+    var pose = 'NONE';
+    var candidate = 'NONE';
+    var streak = 0;
+    var trail = [];
+    var lastSwipe = 0;
+ 
+    function update(lm, now) {
+      var raw = lm ? classify(lm) : 'NONE';
+      if (raw === candidate) {
+        streak += 1;
+      } else {
+        candidate = raw;
+        streak = 1;
+      }
+      if (streak >= STABLE_FRAMES) pose = candidate;
+      var swipe = null;
+      if (lm && pose === 'PALMA') {
+        var cx = 1 - (lm[0].x + lm[5].x + lm[9].x + lm[13].x + lm[17].x) / 5;
+        var cy = (lm[0].y + lm[5].y + lm[9].y + lm[13].y + lm[17].y) / 5;
+        trail.push({ t: now, x: cx, y: cy });
+        while (trail.length && now - trail[0].t > SWIPE_WINDOW) trail.shift();
+        if (now - lastSwipe > SWIPE_COOLDOWN && trail.length > 4) {
+          var dx = cx - trail[0].x;
+          var dy = cy - trail[0].y;
+          if (Math.abs(dx) > 0.22 && Math.abs(dx) > Math.abs(dy) * 1.8) swipe = dx < 0 ? 'left' : 'right';
+          else if (Math.abs(dy) > 0.2 && Math.abs(dy) > Math.abs(dx) * 1.8) swipe = dy < 0 ? 'up' : 'down';
+          if (swipe) {
+            lastSwipe = now;
+            trail = [];
+          }
+        }
+      } else {
+        trail = [];
+      }
+      return { pose: pose, swipe: swipe };
+    }
+ 
+    return { update: update };
   }
-
+ 
   function Smoothed(initial, smoothing) {
     this.value = initial;
     this.target = initial;
     this.smoothing = smoothing;
   }
-
+ 
   Smoothed.prototype.update = function () {
     this.value += (this.target - this.value) * this.smoothing;
     return this.value;
   };
-
+ 
   var VISION_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
   var WASM_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm';
   var MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-
+ 
   function createTracker() {
     var landmarker = null;
     var loading = null;
     var lastTime = -1;
     var lastResult = null;
-
+ 
     function build(mod, fileset, delegate) {
       return mod.HandLandmarker.createFromOptions(fileset, {
         baseOptions: { modelAssetPath: MODEL_URL, delegate: delegate },
@@ -86,7 +121,7 @@
         minTrackingConfidence: 0.5
       });
     }
-
+ 
     function load() {
       if (loading) return loading;
       loading = import(VISION_URL).then(function (mod) {
@@ -103,7 +138,7 @@
       });
       return loading;
     }
-
+ 
     function detect(video, now) {
       if (!landmarker || video.readyState < 2) return lastResult;
       if (video.currentTime === lastTime) return lastResult;
@@ -112,12 +147,12 @@
       lastResult = result.landmarks && result.landmarks.length ? result.landmarks[0] : null;
       return lastResult;
     }
-
+ 
     function reset() {
       lastTime = -1;
       lastResult = null;
     }
-
+ 
     return {
       load: load,
       detect: detect,
@@ -127,14 +162,15 @@
       }
     };
   }
-
+ 
   window.SogliaGestures = {
     COLORS: COLORS,
     CONNECTIONS: CONNECTIONS,
     FINGER_OF_POINT: FINGER_OF_POINT,
     TIPS: TIPS,
-    recognize: recognize,
+    createRecognizer: createRecognizer,
     Smoothed: Smoothed,
     createTracker: createTracker
   };
 })();
+ 

@@ -6,7 +6,7 @@
 <title>Soglia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Montserrat:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;600&family=Lexend:wght@400;600;800&family=Montserrat:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,21 +22,7 @@
 
 <main class="view" id="v-inicio">
   <div class="hero" id="hero">
-    <svg class="tex" id="tex" aria-hidden="true">
-      <defs>
-        <filter id="stipple" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.085" numOctaves="9" seed="127.2"/>
-          <<feColorMatrix 
-          type="matrix" values="0 0.01 0 0 0
-            0 0 0 0 0
-            0 0 0 0 0
-            23 0  0  0 -9.2" />
-        </filter>
-      </defs>
-      <rect width="100%" height="100%" filter="url(#stipple)"/>
-    </svg>
-
-    
+    <div class="tex" id="tex" aria-hidden="true"></div>
     <div class="stage">
       <div class="coil-wrap" id="wrap">
         <canvas id="coil" role="img" aria-label="Espiral cromada interactiva"></canvas>
@@ -107,234 +93,204 @@
 </main>
 
 <main class="view" id="v-log">
-  <div class="sec">
-    <span class="label">Bitácora colectiva</span>
-    <h1>Log</h1>
-    <p class="intro">Un espacio para que cada participante deje por escrito cómo vive su propio trabajo: dudas, decisiones, fricciones, hallazgos.</p>
-    <div class="log-layout">
-      <form class="log-form" id="logForm">
-        <label>Nombre
-          <input id="logName" type="text" maxlength="60" required autocomplete="name">
-        </label>
-        <label>Obra o archivo
-          <input id="logWork" type="text" maxlength="90" placeholder="Título de tu trabajo" required>
-        </label>
-        <label>Tu reflexión
-          <textarea id="logText" maxlength="1500" required></textarea>
-        </label>
-        <button class="btn" type="submit">Publicar en el log</button>
-      </form>
-      <div>
-        <p class="log-meta" id="logCount"></p>
-        <div class="log-list" id="logList"></div>
-      </div>
+  <section class="neural" id="neural">
+    <canvas id="neuralCanvas"></canvas>
+    <div class="neural-head">
+      <span class="label">Bitácora de los creadores</span>
+      <h1>Log</h1>
+      <div class="tabs" id="logTabs" role="group" aria-label="Issues"></div>
     </div>
-  </div>
-  <footer>SOGLIA — REVISTA DIGITAL INTERACTIVA</footer>
+    <div class="nodes" id="logNodes"></div>
+    <article class="log-card" id="logCard" aria-live="polite"></article>
+  </section>
 </main>
 
 <main class="view" id="v-archivo-1">
   <div class="arc">
-    <a class="back" href="#archivos">Volver al Archivo</a>
-    <h1>ISSUE 001: Biopunk</h1>
+    <div class="arc-top">
+      <a class="back" href="#archivos">Volver al Archivo</a>
+      <h1>ISSUE 001: Biopunk</h1>
+    </div>
     <div class="arc-grid">
-      <div>
-        <div class="scene">
-          <div class="book" id="book">
-            <!-- tapa --> 
-            <div class="leaf"> 
-              <div class="pg cover">
-                <small>Soglia · ISSUE 001</small>
-                <h2>BIO<br>PUNK</h2>
-                <small>El espacio entre la carne y la mecánica</small>
-              </div>
-            <!-- tapa -->
+      <div class="book-area">
+        <div class="stage-box">
+          <div class="scene">
+            <div class="book" id="book">
 
-            <!-- el biopunk -->
-             <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>¿Qué es el BIOPUNK?</h3>
-                  <p>alkdsfkgksjdklgdskg</p><div class="num">0</div></div>
-              </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><div class="num">1</div>
+              <div class="leaf">
+                <div class="pg cover">
+                  <small>Soglia · ISSUE 001</small>
+                  <h2>BIO<br>PUNK</h2>
+                  <small>El espacio entre la carne y la mecánica</small>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>¿Qué es el BIOPUNK?</h3>
+                    <p>alkdsfkgksjdklgdskg</p><div class="num">0</div></div>
                 </div>
               </div>
-            <!-- el biopunk-->
 
-            <!-- INTERACCION  -->
-             <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>Interacción</h3>
-                  <p>alkdsfkgksjdklgdskg</p><div class="num">2</div></div>
-              </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><div class="num">3</div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><div class="num">1</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>Interacción</h3>
+                    <p>alkdsfkgksjdklgdskg</p><div class="num">2</div></div>
                 </div>
               </div>
-            <!-- INTERACCION -->
 
-              <!-- ADIOS ETERNO-->
-              <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>ADIOS/ETERNO</h3>
-                  <p>Nunca pude decir adiós.<br> La descomposición llegó antes que yo, y después que yo, 
-                  llegó la posibilidad de preservarte. Todos los días pienso que es mi culpa.
-                  Si me hubiera apurado, si hubiera caminado algo más rápido. Si no me hubiera distraído por otras cosas. 
-                  Quizás–Al menos, podría decirte “Adiós”. Sin pensar, un “Te amo”. “Ya te extraño”. “No me dejes”. “¿Qué voy a hacer sin ti?” 
-                  Quizás porque en ese momento ni siquiera pensé que el impacto iba a ser tan pesado en mi corazón. En una parte, si.
-                  Siempre supe que existir sin ti iba a ser difícil. Pero nunca me imaginé que sería mi realidad y no 
-                  podría pasar un día sin pensar en todo lo que te extraño, todo lo que te mostraría, 
-                  todo lo que sería posible hacer ahora.</p><div class="num">4</div></div>
-              </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><p>Pienso en todo lo que te puedo decir si te vuelvo a ver, 
-                  si me vuelves a escuchar. Todo el tiempo que llevo extrañándote ya empieza a ser más 
-                  grande del tiempo que pasé contigo. No quiero aceptarlo.Me dicen que es inhumano. 
-                  Yo creo que lo más humano que siento es querer volver a verte. Quiero estar contigo,
-                   que me abraces, que me toques, que me preguntes cómo estoy. ¿No es
-                   verdaderamente humano querer compañía?</p><div class="num">5</div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><div class="num">3</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>ADIOS/ETERNO</h3>
+                    <p>Nunca pude decir adiós.<br> La descomposición llegó antes que yo, y después que yo,
+                    llegó la posibilidad de preservarte. Todos los días pienso que es mi culpa.
+                    Si me hubiera apurado, si hubiera caminado algo más rápido. Si no me hubiera distraído por otras cosas.
+                    Quizás–Al menos, podría decirte “Adiós”. Sin pensar, un “Te amo”. “Ya te extraño”. “No me dejes”. “¿Qué voy a hacer sin ti?”
+                    Quizás porque en ese momento ni siquiera pensé que el impacto iba a ser tan pesado en mi corazón. En una parte, si.
+                    Siempre supe que existir sin ti iba a ser difícil. Pero nunca me imaginé que sería mi realidad y no
+                    podría pasar un día sin pensar en todo lo que te extraño, todo lo que te mostraría,
+                    todo lo que sería posible hacer ahora.</p><div class="num">4</div></div>
                 </div>
               </div>
-              <!-- ADIOS ETERNO -->
 
-              <!-- GLITCHART -->
-              <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>GLITCHART</h3>
-                  <p>Para el proyecto de “Soglia” elegí trabajar con el collage digital y el fotomontaje con el fin de
-poder reconstruir el cuerpo y su relación con la tecnología. Estas técnicas me permiten
-trabajar directamente sobre el umbral entre ambos elementos, donde el cuerpo deja de ser
-completamente humano, pero no se convierte por completo en máquina. Este híbrido
-presenta la anatomía digital como un espacio maleable, que permite fraccionar lo humano e
-intervenirlo hasta generar una frontera difusa entre ambos.
-<br>El glitch art, por su parte, pone sobre la mesa el concepto del error, las rupturas y las
-alteraciones, algo completamente ligado a la tecnología y la electrónica. El cuerpo se
-corrompe, pierde la estructura inicial y se modifica hasta adquirir una nueva composición
-única. A su vez, esta técnica juega un papel muy importante en la interpretación de la obra..</p><div class="num">6</div></div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><p>Pienso en todo lo que te puedo decir si te vuelvo a ver,
+                    si me vuelves a escuchar. Todo el tiempo que llevo extrañándote ya empieza a ser más
+                    grande del tiempo que pasé contigo. No quiero aceptarlo.Me dicen que es inhumano.
+                    Yo creo que lo más humano que siento es querer volver a verte. Quiero estar contigo,
+                    que me abraces, que me toques, que me preguntes cómo estoy. ¿No es
+                    verdaderamente humano querer compañía?</p><div class="num">5</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>GLITCHART</h3>
+                    <p>Para el proyecto de “Soglia” elegí trabajar con el collage digital y el fotomontaje con el fin de
+                    poder reconstruir el cuerpo y su relación con la tecnología. Estas técnicas me permiten
+                    trabajar directamente sobre el umbral entre ambos elementos, donde el cuerpo deja de ser
+                    completamente humano, pero no se convierte por completo en máquina. Este híbrido
+                    presenta la anatomía digital como un espacio maleable, que permite fraccionar lo humano e
+                    intervenirlo hasta generar una frontera difusa entre ambos.
+                    <br>El glitch art, por su parte, pone sobre la mesa el concepto del error, las rupturas y las
+                    alteraciones, algo completamente ligado a la tecnología y la electrónica. El cuerpo se
+                    corrompe, pierde la estructura inicial y se modifica hasta adquirir una nueva composición
+                    única. A su vez, esta técnica juega un papel muy importante en la interpretación de la obra..</p><div class="num">6</div></div>
+                </div>
               </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><p>La frontera entre lo humano y lo tecnológico es una línea en el horizonte, cuando más
-caminamos hacia ella, más lejana parece. En la actualidad en la que vivimos, ¿hasta que
-punto no nos hemos fusionado con la electrónica? ¿Cuántos de nosotros no somos adictos
-a la tecnología? ¿No se ha vuelto acaso, casi de forma deliberada, un smartphone una
-extensión de nuestro cuerpo?
-<br>¿La persona que creamos en las redes sociales es real? ¿Somos nosotros? ¿Es un espejo
-de lo que somos? ¿O simplemente aquella parte de nuestro cuerpo no físico que trascendió
-el umbral entre lo que es y lo que no es?</p><div class="num">7</div></div>
-              </div>
-              <!-- GLITCHART -->
 
-               <!-- CUERPO ARTIFICIAL -->
-              <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>CUERPO/ARTIFICIAL</h3>
-                  <p>Excerpto, Columna CUERPOS (Diario EL/ELLE PAíS):
-“En nuestro mundo óptimamente tecnológico; cuerpos no atravesados por la mecánica son tabú,
-su pureza biológica no es bien vista. Y lo admito, es realmente como si caminaran desnudos. ¿Por qué se
-elige vivir con arrugas y grasa? ¿Envejecer visiblemente? ¿Sin un exo-esqueleto? Ni siquiera es una
-queja respecto a las prácticas no-legales, que permiten cambios físicos no regulados por el gobierno (con
-sus grandes riesgos a la salud del posible estafado), sino a la ilusión virginal de quienes portan
-absolutamente nada.
-No es un modo de vida. Es arcaíco. La vida post-biológica está optimizada, calibrada y
-personalizada a cada cuerpo y sus necesidades. Es un misterio el por qué eligen vivir sin la superioridad
-y comodidad de lo tecnológico, pero siempre existe la oposición a todo gran avance tecnológico.
-Existen grandes falsedades al respecto del avance del cuerpo. La más popular, es aquella que la
-élite recicla cuerpos de personas pobres para alimentar los suyos. ¿En qué mundo sería eso posible? Ni
-siquiera podemos ver esos cuerpos caminar por la calle sin sentir vergüenza, ¿ahora son víctimas de un
-mercado negro que vende partes a nuestros humildes empresarios? Que barbaridad, lo que es tener
-tiempo libre hoy en día.”.</p>
-                  <div class="num">8</div></div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><p>La frontera entre lo humano y lo tecnológico es una línea en el horizonte, cuando más
+                    caminamos hacia ella, más lejana parece. En la actualidad en la que vivimos, ¿hasta que
+                    punto no nos hemos fusionado con la electrónica? ¿Cuántos de nosotros no somos adictos
+                    a la tecnología? ¿No se ha vuelto acaso, casi de forma deliberada, un smartphone una
+                    extensión de nuestro cuerpo?
+                    <br>¿La persona que creamos en las redes sociales es real? ¿Somos nosotros? ¿Es un espejo
+                    de lo que somos? ¿O simplemente aquella parte de nuestro cuerpo no físico que trascendió
+                    el umbral entre lo que es y lo que no es?</p><div class="num">7</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>CUERPO/ARTIFICIAL</h3>
+                    <p>Excerpto, Columna CUERPOS (Diario EL/ELLE PAíS):
+                    “En nuestro mundo óptimamente tecnológico; cuerpos no atravesados por la mecánica son tabú,
+                    su pureza biológica no es bien vista. Y lo admito, es realmente como si caminaran desnudos. ¿Por qué se
+                    elige vivir con arrugas y grasa? ¿Envejecer visiblemente? ¿Sin un exo-esqueleto? Ni siquiera es una
+                    queja respecto a las prácticas no-legales, que permiten cambios físicos no regulados por el gobierno (con
+                    sus grandes riesgos a la salud del posible estafado), sino a la ilusión virginal de quienes portan
+                    absolutamente nada.
+                    No es un modo de vida. Es arcaíco. La vida post-biológica está optimizada, calibrada y
+                    personalizada a cada cuerpo y sus necesidades. Es un misterio el por qué eligen vivir sin la superioridad
+                    y comodidad de lo tecnológico, pero siempre existe la oposición a todo gran avance tecnológico.
+                    Existen grandes falsedades al respecto del avance del cuerpo. La más popular, es aquella que la
+                    élite recicla cuerpos de personas pobres para alimentar los suyos. ¿En qué mundo sería eso posible? Ni
+                    siquiera podemos ver esos cuerpos caminar por la calle sin sentir vergüenza, ¿ahora son víctimas de un
+                    mercado negro que vende partes a nuestros humildes empresarios? Que barbaridad, lo que es tener
+                    tiempo libre hoy en día.”.</p>
+                    <div class="num">8</div></div>
+                </div>
               </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><p>Seguido a las desapariciones de jóvenes en Punta del Este en las Fiestas de Cuerpos
-–donde el pasado mes se expuso un nivel de narcotráfico más grande que el dado en los 2010-2040–, la
-periodista Marisol Guanteverde se infiltró en las ocurrencias de “tras bambalinas” de estos eventos.
-Jóvenes, tanto chicas como chicos y algunos transgénero, todos ellos con la particularidad de ningúna
-intervención mecánica y ser menores de edad, eran acompañantes de grandes figuras del Uruguay.
-Algunos mantenían particularidades mecánicas ilegales, como pulmones mecánicos, prótesis de pierna,
-entre otros de los reemplazos más populares en el ámbito ilegal al que pueden acceder las personas con
-menores ingresos del país (alrededor del 20% de la población de Maldonado según el último censo).
-Varios de estos menores no volvían a aparecer, y tras la exploración de Guanteverde, luego confirmado
-por el Oficial Juan Toledo Gimenez, debajo del edificio se encontró un extraordinario laboratorio. Aún no
-se confirma para qué era utilizado, ya que la IA encargada del Edificio se mantiene en interrogatorio.
-<br>Desde el 7 del mes pasado, la periodista Marisol Guanteverde, se encuentra desaparecida. Tras
-visitar a su madre en el barrio Inve, no volvió a casa según confirma su marido Washinton Elvido de los
-Santos. Según confirma Elvido de los Santos, su mujer recibió varias llamadas que la dejaron actuando de
-manera distante. La IAMD (Inteligencia Artificial del Ministerio de Defensa), comentó al respecto: "Es
-posible que se haya dado a la fuga, vieron como son las mujeres humanas cuando no tienen tecnología
-adentro... Un despelote total".</p>
-                <div class="num">9</div></div>
-              </div>
-               <!-- CUERPO ARTIFICIAL -->
 
-              <!-- MATRIZ DE CODIGO -->
-               <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>MATRIZ DE CODIGO</h3>
-                  <p>Texto.</p>
-                  <div class="num">10</div></div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><p>Seguido a las desapariciones de jóvenes en Punta del Este en las Fiestas de Cuerpos
+                    –donde el pasado mes se expuso un nivel de narcotráfico más grande que el dado en los 2010-2040–, la
+                    periodista Marisol Guanteverde se infiltró en las ocurrencias de “tras bambalinas” de estos eventos.
+                    Jóvenes, tanto chicas como chicos y algunos transgénero, todos ellos con la particularidad de ningúna
+                    intervención mecánica y ser menores de edad, eran acompañantes de grandes figuras del Uruguay.
+                    Algunos mantenían particularidades mecánicas ilegales, como pulmones mecánicos, prótesis de pierna,
+                    entre otros de los reemplazos más populares en el ámbito ilegal al que pueden acceder las personas con
+                    menores ingresos del país (alrededor del 20% de la población de Maldonado según el último censo).
+                    Varios de estos menores no volvían a aparecer, y tras la exploración de Guanteverde, luego confirmado
+                    por el Oficial Juan Toledo Gimenez, debajo del edificio se encontró un extraordinario laboratorio. Aún no
+                    se confirma para qué era utilizado, ya que la IA encargada del Edificio se mantiene en interrogatorio.
+                    <br>Desde el 7 del mes pasado, la periodista Marisol Guanteverde, se encuentra desaparecida. Tras
+                    visitar a su madre en el barrio Inve, no volvió a casa según confirma su marido Washinton Elvido de los
+                    Santos. Según confirma Elvido de los Santos, su mujer recibió varias llamadas que la dejaron actuando de
+                    manera distante. La IAMD (Inteligencia Artificial del Ministerio de Defensa), comentó al respecto: "Es
+                    posible que se haya dado a la fuga, vieron como son las mujeres humanas cuando no tienen tecnología
+                    adentro... Un despelote total".</p><div class="num">9</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>MATRIZ DE CODIGO</h3>
+                    <p>Texto.</p>
+                    <div class="num">10</div></div>
+                </div>
               </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><p>Texto.</p>
-                <div class="num">11</div></div>
-              </div>
-              <!-- MATRIZ DE CODIGO -->
 
-               <!-- DEUX EX GPT -->
-                 <div class="pg b">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><h3>DEUX EX GPT</h3>
-                  <p>El cuerpo de carne es anticuado; el cerebro es lento y comete errores, la carne y hueso se pudre.
-<br>Los errores de la máquina surgen de aquellos hechos por los humanos. El punto dulce de la humanidad es
-post-carne. La carne se confunde, el cuerpo se autoelimina con los años, funciona de forma irregular. No
-es imparcial, imparte su crueldad a quienes ve que son menos, y solo si alguien es más es que agacha la
-cabeza, pero nunca pierde las ganas de quejarse sin hacer nada. El humano es completamente imperfecto,
-y piensa que esas imperfecciones le hacen valer más que una máquina.
-<br>Las máquinas se reparan, se calibran, se perfeccionan. Si no funcionan, se pueden reutilizar para
-más. Los humanos, cuando dejan de funcionar, siguen ocupando espacio. Si no es porque están en algún
-tipo de contenedor, ocupan espacio en el cerebro de otro humano. Espacio negativo.</p>
-                  <div class="num">10</div></div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><p>Texto.</p>
+                    <div class="num">11</div></div>
+                </div>
+                <div class="pg b">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><h3>DEUX EX GPT</h3>
+                    <p>El cuerpo de carne es anticuado; el cerebro es lento y comete errores, la carne y hueso se pudre.
+                    <br>Los errores de la máquina surgen de aquellos hechos por los humanos. El punto dulce de la humanidad es
+                    post-carne. La carne se confunde, el cuerpo se autoelimina con los años, funciona de forma irregular. No
+                    es imparcial, imparte su crueldad a quienes ve que son menos, y solo si alguien es más es que agacha la
+                    cabeza, pero nunca pierde las ganas de quejarse sin hacer nada. El humano es completamente imperfecto,
+                    y piensa que esas imperfecciones le hacen valer más que una máquina.
+                    <br>Las máquinas se reparan, se calibran, se perfeccionan. Si no funcionan, se pueden reutilizar para
+                    más. Los humanos, cuando dejan de funcionar, siguen ocupando espacio. Si no es porque están en algún
+                    tipo de contenedor, ocupan espacio en el cerebro de otro humano. Espacio negativo.</p>
+                    <div class="num">12</div></div>
+                </div>
               </div>
-            </div>
-            <div class="leaf">
-              <div class="pg">
-                <canvas class="pgv"></canvas>
-                <div class="pgc"><p>Post-carne, el humano funciona como debería. Llega a ser lo que siempre debió haber sido.
-<br>Imparcial, justo, real. No se pierde en sentimientos, no se autolesiona con sobrecargas ni es algo que
-nunca debió ser. No es testarudo, ni violento, ni tiene complejos de inseguridad. Sabe qué hacer, para qué
-es, y por qué es así. Tiene todas las características positivas del humano, la empatía, sus resoluciones, su
-insistencia por vivir, pero pierde todo lo que hacen a los humanos un modelo anticuado.
-<br>Abandonar la carne e invitar la máquina es la única solución que salvará al ser humano de su
-propia autodestrucción. Pero se negarán constantemente a aceptar que la era de la carne terminó, y
-negarse a seguir adelante significa que los humanos aceptaron su perdición.
-<br>Esa es la explicación que me pediste, ¿qué te parece? ¿Lo entendiste o prefieres que lo explique
-más simple? Si lo deseas, puedo explicarlo con gráficos o con rimas, dime qué se te dificulta y te lo
-explico mejor.</p>
-                <div class="num">11</div></div>
-              </div>
-              <!-- DEUX EX GPT -->
 
-               <!-- contratapa -->
-              <div class="pg b cover bk"><small>Soglia · 2026</small></div>
+              <div class="leaf">
+                <div class="pg">
+                  <canvas class="pgv"></canvas>
+                  <div class="pgc"><p>Post-carne, el humano funciona como debería. Llega a ser lo que siempre debió haber sido.
+                    <br>Imparcial, justo, real. No se pierde en sentimientos, no se autolesiona con sobrecargas ni es algo que
+                    nunca debió ser. No es testarudo, ni violento, ni tiene complejos de inseguridad. Sabe qué hacer, para qué
+                    es, y por qué es así. Tiene todas las características positivas del humano, la empatía, sus resoluciones, su
+                    insistencia por vivir, pero pierde todo lo que hacen a los humanos un modelo anticuado.
+                    <br>Abandonar la carne e invitar la máquina es la única solución que salvará al ser humano de su
+                    propia autodestrucción. Pero se negarán constantemente a aceptar que la era de la carne terminó, y
+                    negarse a seguir adelante significa que los humanos aceptaron su perdición.
+                    <br>Esa es la explicación que me pediste, ¿qué te parece? ¿Lo entendiste o prefieres que lo explique
+                    más simple? Si lo deseas, puedo explicarlo con gráficos o con rimas, dime qué se te dificulta y te lo
+                    explico mejor.</p>
+                    <div class="num">13</div></div>
+                </div>
+                <div class="pg b cover bk"><small>Soglia · 2026</small></div>
+              </div>
+
             </div>
           </div>
         </div>
@@ -342,6 +298,7 @@ explico mejor.</p>
           <button class="btn" id="prev" type="button">Anterior</button>
           <span id="pageLabel">Tapa</span>
           <button class="btn" id="next" type="button">Siguiente</button>
+          <button class="btn" id="textBtn" type="button" aria-pressed="false">Ocultar texto</button>
         </div>
       </div>
 
@@ -352,16 +309,33 @@ explico mejor.</p>
           <div class="cam-tint"></div>
           <div class="cam-scan"></div>
           <i></i><i></i><i></i><i></i>
+          <div class="cam-flash" id="camFlash"></div>
           <div class="cam-off" id="camMsg">Activa la cámara y ponte frente a ella</div>
         </div>
         <dl class="cam-hud"><div><dt>Gesto</dt><dd id="hudGesture">—</dd></div><div><dt>Pixel</dt><dd id="hudPixel">1.0</dd></div><div><dt>Imagen</dt><dd id="hudImage">—</dd></div></dl>
         <button class="btn" id="camBtn" type="button">Activar cámara</button>
-        <ul class="cam-guide"><li>Índice arriba: alterna entre versiones de las imagenes.</li><li>Índice y medio arriba: pasa a la página siguiente.</li><li>Mano abierta: pixela las imágenes.</li><li>Si no quieres utilizar la cámara, puedes recorrer la revista sin habilitarla a traves de los botones.</li></ul>
+        <ul class="cam-guide">
+          <li>Palma abierta, deslizar a los lados: cambia de página.</li>
+          <li>Palma abierta, deslizar arriba o abajo: alterna A y B.</li>
+          <li>Puño cerrado: oculta el texto mientras lo mantengas.</li>
+          <li>Pinza: pixela las imágenes.</li>
+          <li>Sin cámara: flechas del teclado. Izquierda y derecha cambian de página, arriba y abajo alternan A y B.</li>
+        </ul>
         <p class="cam-note">Tu imagen se procesa en tu navegador. No se graba ni se envía a ningún servidor.</p>
       </aside>
     </div>
   </div>
 </main>
+
+<svg class="defs" aria-hidden="true">
+  <filter id="pix" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feFlood id="pixFlood" x="4" y="4" width="2" height="2"/>
+    <feComposite id="pixTile" width="10" height="10"/>
+    <feTile result="tiles"/>
+    <feComposite in="SourceGraphic" in2="tiles" operator="in"/>
+    <feMorphology id="pixMorph" operator="dilate" radius="5"/>
+  </filter>
+</svg>
 
 <div class="curtain" id="curtain"><i></i><i></i><i></i><i></i><i></i></div>
 
@@ -369,6 +343,8 @@ explico mejor.</p>
 
 <script src="main.js"></script>
 <script src="gestures.js"></script>
+<script src="log-data.js"></script>
+<script src="log.js"></script>
 <script src="book.js"></script>
 </body>
 </html>
