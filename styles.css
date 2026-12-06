@@ -155,16 +155,18 @@ nav a:focus-visible::after {
 
 .word {
   position: absolute;
-  top: 2%;
+  top: 40%;
   left: 50%;
   z-index: 2;
   margin: 0;
   font: 400 clamp(5rem, 17vw, 12.5rem) / 1 var(--sans);
   letter-spacing: -0.02em;
   color: var(--lilac);
-  text-shadow: 0 6px 30px rgba(10, 5, 30, 0.45);
   transform: translateX(-50%);
   pointer-events: none;
+  font-family: "MuseoModerno", var(--sans);
+  text-shadow: 1px 2px 2px rgba(251, 12, 12,1), 0px -1px 3px rgba(12, 79, 251,.5),-3px 0px 2px rgba(52, 251, 12, 1);
+  animation: chromaticMove 4500ms ease infinite,pulse ease 200ms  infinite;
 }
 
 .tag {
@@ -660,7 +662,7 @@ nav a:focus-visible::after {
 }
 
 #v-archivo-1 {
-  min-height: calc(100svh - 72px);
+  min-height: calc(100svh - 10px);
   background: radial-gradient(ellipse at 40% 40%, #232748, #0f1219 70%);
 }
 

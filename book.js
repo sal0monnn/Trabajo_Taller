@@ -7,7 +7,9 @@
   var pos = 0;
   var lastPos = 0;
   var lastChange = 0;
-  var labels = ['Tapa', 'ii · 1', '2 · 3', '4 · 5', '6 · 7', 'Contratapa'];
+  var labels = ['Tapa', 'BIOPUNK', 'INTERACCIÓN', 'ADIOS/ETERNO',
+    'GLITCH-ART','CUERPO/ARTIFICIAL', 'Matriz de Código',
+    'DEUX EX GPT', 'Contratapa'];
 
   var SPREADS = [
     null,
@@ -280,7 +282,7 @@
     camOn = false;
     tracker.reset();
     camPanel.classList.remove('live');
-    setStatus('Activá la cámara y ponete frente a ella', 'Sin señal');
+    setStatus('Activa la cámara y ponte frente a ella', 'Sin señal');
     camBtn.textContent = 'Activar cámara';
   }
 
