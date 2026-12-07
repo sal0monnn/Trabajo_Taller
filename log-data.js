@@ -24,8 +24,14 @@
         media: items('image', ['Abi1', 'Abi2', 'Abi3', 'Abi4', 'Abi5', 'Abi6', 'Abi7', 'Abi8']) },
       { name: 'Manuela',
         work: 'MATRIZ DE CODIGO', 
-        text: ['cccccc'], 
-        media: items('image', ['Manu1A', 'Manu1B', 'Manu2A', 'Manu2B']) },
+        text: ['La idea es hacer un ensayo visual y tipográfico interactivo de estética biopunk.',
+          'Enfocándose en la tipografía experimental, va a ser una secuencia de piezas donde la carne y la piel son invadidas por un lenguaje tipográfico que se deforma y sufre errores de procesamiento al interactuar con el usuario. abordando los textos del taller convirtiendo la palabra en una textura plástica y la falla digital en un lenguaje anatómico.'], 
+        media: items('image', [
+          'manu (1).png', 'manu (2).png', 'manu (3).png', 'manu (4).png',
+          'manu (5).png', 'manu (6).png', 'manu (7).png', 'manu (8).png',
+          'manu (9).png', 'manu (10).png', 'manu (11).png', 'manu (12).png',
+          'manu (13).png'
+]) },
       { name: 'Pilar', 
         work: 'INTERACCIÓN', 
         text: ['dddddd'] }

@@ -1468,4 +1468,63 @@ footer {
     max-height: 60%;
   }
 }
+
+.mosaic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+ 
+.mosaic-in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+}
+ 
+.mosaic-in img {
+  display: none;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+}
+ 
+.mosaic[data-set="0"] .s0,
+.mosaic[data-set="1"] .s1 {
+  display: block;
+}
+ 
+.mosaic-in .t1 {
+  grid-area: 1 / 1 / 3 / 3;
+}
+ 
+.mosaic-in .t2 {
+  grid-area: 1 / 3 / 2 / 4;
+}
+ 
+.mosaic-in .t3 {
+  grid-area: 2 / 3 / 3 / 4;
+}
+ 
+.mosaic-in .t4 {
+  grid-area: 3 / 1 / 4 / 2;
+}
+ 
+.mosaic-in .t5 {
+  grid-area: 3 / 2 / 4 / 3;
+}
+ 
+.mosaic-in .t6 {
+  grid-area: 3 / 3 / 4 / 4;
+}
+ 
+.mosaic.ambient .mosaic-in {
+  filter: blur(12px) brightness(0.5) saturate(1.2);
+  transform: scale(1.15);
+}
  

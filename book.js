@@ -13,7 +13,7 @@
 
   var SPREADS = [
     null,
-    { bg: 'noise' },
+    { bg: 'bio' },
     { bg: 'demo' },
     {
       bg: 'dark',
@@ -32,7 +32,7 @@
         right: { mode: 'stretch', names: ['Salo2B', 'Salo2A'] }
       }
     },
-    { bg: 'matrix' },
+    { bg: 'matrix', mosaic: { left: 'ambient', right: 'sharp' } },
     {
       bg: 'dark',
       label: 'Salo 3',
@@ -112,7 +112,7 @@
 
   function hasVersions() {
     var s = SPREADS[pos];
-    return !!s && (s.bg === 'matrix' || s.bg === 'demo' || !!s.layers || !!s.gifs);
+    return !!s && (s.bg === 'matrix' || s.bg === 'demo' || s.bg === 'bio' || !!s.layers || !!s.gifs);
   }
 
   function updateVersion() {
@@ -173,14 +173,16 @@
 
   var DIR = 'img/';
   var GIF_EXTENSIONS = ['gif', 'webp', 'png'];
+  var MANU_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
 
-  function makeGif(name) {
+  function makeGif(name, extensions) {
+    var exts = extensions || GIF_EXTENSIONS;
     var el = new Image();
     el.alt = '';
     var i = 0;
     function next() {
-      if (i >= GIF_EXTENSIONS.length) return;
-      el.src = DIR + name + '.' + GIF_EXTENSIONS[i];
+      if (i >= exts.length) return;
+      el.src = encodeURI(DIR + name + '.' + exts[i]);
       i += 1;
     }
     el.addEventListener('error', next);
@@ -199,6 +201,24 @@
     page.insertBefore(box, page.querySelector('.pgc'));
     mediaBoxes.push(box);
     return box;
+  }
+
+  function addMosaic(page, mode) {
+    var box = document.createElement('div');
+    box.className = 'mosaic ' + mode;
+    box.dataset.set = imageIndex;
+    var grid = document.createElement('div');
+    grid.className = 'mosaic-in';
+    for (var k = 0; k < 2; k++) {
+      for (var j = 0; j < 6; j++) {
+        var img = makeGif('manu (' + (k * 6 + j + 1) + ')', MANU_EXTENSIONS);
+        img.className = 's' + k + ' t' + (j + 1);
+        grid.appendChild(img);
+      }
+    }
+    box.appendChild(grid);
+    page.insertBefore(box, page.querySelector('.pgc'));
+    mediaBoxes.push(box);
   }
 
   SPREADS.forEach(function (spread, o) {
@@ -224,6 +244,7 @@
           layerBox.appendChild(img);
         });
       }
+      if (spread.mosaic && spread.mosaic[side]) addMosaic(page, spread.mosaic[side]);
     });
   });
 
@@ -409,7 +430,11 @@
       sig: '',
       drops: null,
       ver: 0,
-      last: 0
+      last: 0,
+      noise: null,
+      vein: null,
+      vctx: null,
+      parts: null
     };
   });
   var scratch = document.createElement('canvas');
@@ -425,8 +450,12 @@
     f.ctx.fillRect(0, 0, w, h);
   }
 
-  function drawNoise(f, w, h) {
-    var img = f.ctx.createImageData(w, h);
+  function makeNoise(w, h) {
+    var c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    var x = c.getContext('2d');
+    var img = x.createImageData(w, h);
     var d = img.data;
     for (var i = 0; i < d.length; i += 4) {
       var v = Math.random() * 80;
@@ -435,7 +464,8 @@
       d[i + 2] = v;
       d[i + 3] = 255;
     }
-    f.ctx.putImageData(img, 0, 0);
+    x.putImageData(img, 0, 0);
+    return c;
   }
 
   function drawMatrix(f, w, h, now) {
@@ -504,6 +534,90 @@
     f.ctx.drawImage(scratch, 0, 0, tw, th, 0, 0, w, h);
   }
 
+  var VEIN_COLORS = [
+    ['rgba(120,230,150,0.55)', 'rgba(70,200,190,0.5)', 'rgba(190,240,120,0.45)'],
+    ['rgba(240,90,160,0.55)', 'rgba(255,150,90,0.5)', 'rgba(200,90,240,0.45)']
+  ];
+
+  function spawnVein() {
+    var x = Math.random();
+    var y = Math.random();
+    var palette = VEIN_COLORS[imageIndex];
+    return {
+      x: x,
+      y: y,
+      px: x,
+      py: y,
+      life: 80 + Math.random() * 220,
+      color: palette[Math.floor(Math.random() * palette.length)],
+      width: 0.8 + Math.random() * 1.6
+    };
+  }
+
+  function initBio(f, w, h) {
+    f.noise = makeNoise(w, h);
+    f.vein = document.createElement('canvas');
+    f.vein.width = w;
+    f.vein.height = h;
+    f.vctx = f.vein.getContext('2d');
+    f.parts = [];
+    for (var i = 0; i < 140; i++) f.parts.push(spawnVein());
+    f.ver = imageIndex;
+  }
+
+  function stepVeins(f, w, h, now) {
+    var v = f.vctx;
+    if (f.ver !== imageIndex) {
+      f.ver = imageIndex;
+      v.clearRect(0, 0, w, h);
+      f.parts = f.parts.map(spawnVein);
+    }
+    v.globalCompositeOperation = 'destination-out';
+    v.fillStyle = 'rgba(0,0,0,0.08)';
+    v.fillRect(0, 0, w, h);
+    v.globalCompositeOperation = 'source-over';
+    v.lineCap = 'round';
+    var t = now * 0.0004;
+    var off = f.side === 'right' ? 1 : 0;
+    for (var i = 0; i < f.parts.length; i++) {
+      var p = f.parts[i];
+      var gx = (p.x + off) * 3.2;
+      var gy = p.y * 3.2;
+      var a = (Math.sin(gx * 1.7 + t * 2) + Math.cos(gy * 2.1 - t * 1.6) + Math.sin((gx + gy) * 1.3 + t)) * 1.5;
+      p.px = p.x;
+      p.py = p.y;
+      p.x += Math.cos(a) * 0.0032;
+      p.y += Math.sin(a) * 0.0032;
+      p.life -= 1;
+      v.strokeStyle = p.color;
+      v.lineWidth = p.width * (w / 500);
+      v.beginPath();
+      v.moveTo(p.px * w, p.py * h);
+      v.lineTo(p.x * w, p.y * h);
+      v.stroke();
+      if (p.life <= 0 || p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) f.parts[i] = spawnVein();
+    }
+  }
+
+  function drawBio(f, c, tw, th, w, h, now) {
+    var k = tw / w;
+    var t = now * 0.001;
+    var ox = (t * 14) % w;
+    var oy = (t * 9) % h;
+    c.imageSmoothingEnabled = true;
+    [[-ox, -oy], [w - ox, -oy], [-ox, h - oy], [w - ox, h - oy]].forEach(function (o) {
+      c.drawImage(f.noise, o[0] * k, o[1] * k, w * k, h * k);
+    });
+    c.drawImage(f.vein, 0, 0, tw, th);
+    var cx = f.side === 'left' ? tw : 0;
+    var g = c.createRadialGradient(cx, th * 0.5, 0, cx, th * 0.5, tw * 1.1);
+    var pulse = 0.1 + 0.05 * Math.sin(now * 0.0015);
+    g.addColorStop(0, imageIndex === 0 ? 'rgba(80,220,150,' + pulse + ')' : 'rgba(240,80,160,' + pulse + ')');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, tw, th);
+  }
+
   function paint(f, index, pixel, now) {
     var spread = SPREADS[Math.floor(index / 2) + 1];
     if (!spread) return;
@@ -527,11 +641,15 @@
       });
       return;
     }
-    if (spread.bg === 'noise') {
-      if (f.sig !== 'noise') {
-        drawNoise(f, w, h);
-        f.sig = 'noise';
+    if (spread.bg === 'bio') {
+      if (f.sig !== 'bio') {
+        initBio(f, w, h);
+        f.sig = 'bio';
       }
+      stepVeins(f, w, h, now);
+      renderPixelated(f, w, h, pixel, function (c, tw, th) {
+        drawBio(f, c, tw, th, w, h, now);
+      });
       return;
     }
     if (f.sig !== 'dark') {
@@ -562,9 +680,10 @@
     if (!spread) return '—';
     var ab = 'AB'.charAt(imageIndex);
     if (spread.label) return spread.label + ' ' + ab;
+    if (spread.mosaic) return 'Manu ' + ab;
     if (spread.bg === 'matrix') return 'Matriz ' + ab;
     if (spread.bg === 'demo') return 'Demo ' + ab;
-    return spread.bg === 'noise' ? 'Ruido' : '—';
+    return spread.bg === 'bio' ? 'Bio ' + ab : '—';
   }
 
   function step(now) {
