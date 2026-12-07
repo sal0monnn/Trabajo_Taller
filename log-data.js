@@ -34,7 +34,15 @@
 ]) },
       { name: 'Pilar', 
         work: 'INTERACCIÓN', 
-        text: ['dddddd'] }
+        text: ['De a poco somos un cyborg',
+          '¿Recuerdas no tener smartphone?',
+          '¿A quien entregamos nuestra memoria?',
+          'Fotos, número de contactos, mensajes.',
+          'Antes las fotos eran especiales porque tenías una cantidad muy limitada, ¿cuantas fotos son tan importantes en tu galería ahora?',
+          'Se que esto no empezó ahora, pero ya se menciono que mucha población tiene un teléfono "inteligente" qué en si; es una computadora pequeña, falta poco tal vez que este incrutado en nuestro cerebro. (Como Neuralink, tecnología de Elon Musk).',
+          'En ese caso me genera preguntas ¿se tendrá libertad de pensamiento?',
+          '¿Que tan dependientes somos de las empresas de tecnología?',
+          '¿Y si nos convertimos en un procesador?', ] }
     ]
   },
   { issue: 2, title: 'Próximamente', entries: [] },
